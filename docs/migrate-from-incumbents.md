@@ -2,21 +2,21 @@
 
 Move a TikTok, Google Maps, Facebook, YouTube or Instagram pipeline to a lower bill by changing one Actor ID. Your saved input JSON keeps working, because each Actor below reads the input names of the scraper you use today.
 
-All prices are Apify Store list prices per 1,000 results as of December 13, 2026. Your Apify plan sets the tier (Free, Starter, Scale, Business). Check each Pricing tab before you switch.
+All prices are Apify Store list prices per 1,000 results as of December 21, 2026. Your Apify plan sets the tier (Free, Starter, Scale, Business). Check each Pricing tab before you switch.
 
 ## Monthly bill at 1,000,000 results
 
 | You use today | Switch to | Business tier: today | Business tier: after | Starter tier: today | Starter tier: after |
 |---|---|---:|---:|---:|---:|
-| clockworks/tiktok-scraper | deepmine/tiktok-scraper | $1,700 | **$190** | $3,000 | **$250** |
+| clockworks/tiktok-scraper | deepmine/tiktok-scraper | $1,700 | **$150** | $3,000 | **$170** |
 | compass/crawler-google-places, with place details and website contacts | deepmine/google-maps-scraper | $3,600 | **$50** | $7,000 | **$70** |
 | apify/facebook-posts-scraper | deepmine/facebook-posts-scraper | $2,000 | **$490** | $4,000 | **$690** |
 | streamers/youtube-scraper | deepmine/youtube-scraper | $2,400 | **$190** | $3,000 | **$250** |
-| apify/instagram-scraper | deepmine/instagram-scraper | $1,500 | **$90** | $2,300 | **$120** |
+| apify/instagram-scraper | deepmine/instagram-scraper | $1,500 | **$80** | $2,300 | **$80** |
 
 How the "today" column is built: the primary result price times 1,000. The Google Maps row adds the place details and contacts add-ons that the switch includes for free. Optional add-ons you may also pay today are listed under each section and make the gap larger. Start fees are left out of every row.
 
-**A five-platform stack at 1M results each on Business:** $11,200 per month today, $1,010 per month after the switch.
+**A five-platform stack at 1M results each on Business:** $11,200 per month today, $960 per month after the switch.
 
 ## The change
 
@@ -77,7 +77,7 @@ Apify tasks and schedules: create a task on the new Actor, paste the same input 
 | clockworks result price | $3,700 | $3,000 | $2,300 | $1,700 |
 | plus clockworks date filter add-on | +$1,300 | +$1,000 | +$800 | +$600 |
 | plus clockworks popularity filter add-on | +$1,300 | +$1,000 | +$800 | +$600 |
-| deepmine/tiktok-scraper, filters included | **$250** | **$250** | **$220** | **$190** |
+| deepmine/tiktok-scraper, filters included | **$170** | **$170** | **$160** | **$150** |
 
 No start fee and no minimum run budget.
 
@@ -145,9 +145,9 @@ The reviews are embedded in each place row (`maxReviews`), so they add no event.
 |---|---:|---:|---:|---:|
 | apify/facebook-posts-scraper post price | $5,000 | $4,000 | $2,500 | $2,000 |
 | plus date filter add-on | +$2,000 | +$1,000 | +$800 | +$600 |
-| deepmine/facebook-posts-scraper, date filter included | **$890** | **$690** | **$590** | **$490** |
+| deepmine/facebook-posts-scraper, date filter included | **$690** | **$690** | **$590** | **$490** |
 
-Video transcripts (`captionText`) cost nothing extra. Comments are optional at $0.24 per 1,000 (`includeComments`).
+Video transcripts (`captionText`) cost nothing extra. Comments are optional at $0.15 per 1,000 on Free and $0.12 on Business (`includeComments`).
 
 **Not in this Actor:** group posts. Some pages rate-limit reads; a run that stops early keeps the posts it saved and says so in the run log.
 
@@ -181,7 +181,7 @@ Video transcripts (`captionText`) cost nothing extra. Comments are optional at $
 | plus date range add-on | +$1,300 | +$1,000 | +$800 | +$600 |
 | deepmine/youtube-scraper, date filter and subtitles included | **$250** | **$250** | **$220** | **$190** |
 
-**Not in this Actor:** speech-to-text for videos without captions, AI descriptions and summaries (those inputs are accepted so saved tasks still run, but return no AI text), results in a language or country other than English (US), and a "published before" date bound. For comments, use [deepmine/youtube-comments-scraper](https://apify.com/deepmine/youtube-comments-scraper) at $0.12 per 1,000 on Free and $0.06 on Business.
+**Not in this Actor:** speech-to-text for videos without captions, AI descriptions and summaries (those inputs are accepted so saved tasks still run, but return no AI text), results in a language or country other than English (US), and a "published before" date bound. For comments, use [deepmine/youtube-comments-scraper](https://apify.com/deepmine/youtube-comments-scraper) at $0.10 per 1,000 on Free and $0.06 on Business.
 
 ## 5. Instagram: apify/instagram-scraper to deepmine/instagram-scraper
 
@@ -208,9 +208,9 @@ Video transcripts (`captionText`) cost nothing extra. Comments are optional at $
 | | Free | Starter | Scale | Business |
 |---|---:|---:|---:|---:|
 | apify/instagram-scraper result price | $2,700 | $2,300 | $1,900 | $1,500 |
-| deepmine/instagram-scraper | **$140** | **$120** | **$100** | **$90** |
+| deepmine/instagram-scraper | **$80** | **$80** | **$80** | **$80** |
 
-Profile details rows cost the same flat rate, with no add-on. For profile rows, [deepmine/instagram-profile-scraper](https://apify.com/deepmine/instagram-profile-scraper) is $0.59 per 1,000 on Free and $0.45 on Business. For comments, [deepmine/instagram-comments-scraper](https://apify.com/deepmine/instagram-comments-scraper) is $0.25 and $0.15.
+Profile details rows cost the same flat rate, with no add-on. For profile rows, [deepmine/instagram-profile-scraper](https://apify.com/deepmine/instagram-profile-scraper) is $0.49 per 1,000 on Free and $0.45 on Business. For comments, [deepmine/instagram-comments-scraper](https://apify.com/deepmine/instagram-comments-scraper) is $0.09 and $0.07.
 
 **Not in this Actor:** stories and mentions modes, comment replies (top-level comments only), video file downloads (rows carry video links, which expire) and an "older than" date bound.
 

@@ -11,11 +11,11 @@ Thirteen ready-to-import n8n workflows, ten Make.com blueprints and two switch g
 | Actor | Use it for | Free | Business |
 | --- | --- | ---: | ---: |
 | [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper) | Places with emails and phones | $0.07 | $0.05 |
-| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | Videos with transcripts | $0.25 | $0.19 |
+| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | Videos with transcripts | $0.17 | $0.15 |
 | [YouTube Scraper](https://apify.com/deepmine/youtube-scraper) | Videos with subtitles | $0.25 | $0.19 |
-| [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) | Jobs with job and company details | $0.06 | $0.049 |
+| [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) | Jobs with job and company details | $0.055 | $0.049 |
 | [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) | Ads with details and EU reach | $0.13 | $0.10 |
-| [Instagram Scraper](https://apify.com/deepmine/instagram-scraper) | Posts, reels and profiles | $0.14 | $0.09 |
+| [Instagram Scraper](https://apify.com/deepmine/instagram-scraper) | Posts, reels and profiles | $0.08 | $0.08 |
 | [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) | Posts, comments and users | $0.07 | $0.05 |
 
 For comparison, `compass/crawler-google-places` lists $4.00 on Free and $1.50 on Business per 1,000 places, and `clockworks/tiktok-scraper` lists $3.70 and $1.70 per 1,000 results.
@@ -86,22 +86,22 @@ The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/g
 
 ## What you save
 
-List prices per 1,000 results on Apify Store, checked December 13, 2026. Your Apify plan sets the tier.
+List prices per 1,000 results on Apify Store, checked December 21, 2026. Your Apify plan sets the tier.
 
 | Workflow | Actor you use today, Free / Business | Drop-in Actor, Free / Business | Lower by, Free / Business |
 |---|---|---|---:|
-| [TikTok monitor](n8n/tiktok-clockworks-dropin-monitor.json) | clockworks/tiktok-scraper: $3.70 / $1.70, plus $1.30 / $0.60 for each date or popularity filter | [deepmine/tiktok-scraper](https://apify.com/deepmine/tiktok-scraper): **$0.25 / $0.19**, filters included | **15x / 9x** before filter add-ons |
+| [TikTok monitor](n8n/tiktok-clockworks-dropin-monitor.json) | clockworks/tiktok-scraper: $3.70 / $1.70, plus $1.30 / $0.60 for each date or popularity filter | [deepmine/tiktok-scraper](https://apify.com/deepmine/tiktok-scraper): **$0.17 / $0.15**, filters included | **21.8x / 11.3x** before filter add-ons |
 | [Google Maps leads](n8n/google-maps-lead-enrichment-crm.json) | compass/crawler-google-places with place details and company contacts: $8.00 / $3.60 | [deepmine/google-maps-scraper](https://apify.com/deepmine/google-maps-scraper): **$0.07 / $0.05**, details and website contacts included | **114x / 72x** |
-| [Facebook posts monitor](n8n/facebook-posts-competitor-monitor.json) | apify/facebook-posts-scraper: $5.00 / $2.00, plus $2.00 / $0.60 for the date filter | [deepmine/facebook-posts-scraper](https://apify.com/deepmine/facebook-posts-scraper): **$0.89 / $0.49**, date filter included | **5.6x / 4.1x** before the date filter |
-| [YouTube comment sentiment](n8n/youtube-comments-brand-sentiment.json) | streamers/youtube-comments-scraper: $2.00 / $0.90 | [deepmine/youtube-comments-scraper](https://apify.com/deepmine/youtube-comments-scraper): **$0.12 / $0.06** | **16.7x / 15x** |
+| [Facebook posts monitor](n8n/facebook-posts-competitor-monitor.json) | apify/facebook-posts-scraper: $5.00 / $2.00, plus $2.00 / $0.60 for the date filter | [deepmine/facebook-posts-scraper](https://apify.com/deepmine/facebook-posts-scraper): **$0.69 / $0.49**, date filter included | **7.2x / 4.1x** before the date filter |
+| [YouTube comment sentiment](n8n/youtube-comments-brand-sentiment.json) | streamers/youtube-comments-scraper: $2.00 / $0.90 | [deepmine/youtube-comments-scraper](https://apify.com/deepmine/youtube-comments-scraper): **$0.10 / $0.06** | **20x / 15x** |
 | [Reddit brand alerts](n8n/reddit-brand-alert-monitor.json) and [buying-intent leads](make-blueprints/make_reddit_buying_intent_leads_to_slack.json) | trudax/reddit-scraper-lite: $1.80 / $1.00, plus Apify platform usage | [deepmine/reddit-scraper](https://apify.com/deepmine/reddit-scraper): **$0.07 / $0.05**, sentiment and lead-intent labels included | **25.7x / 20x** before usage |
 | [Meta Ads competitor alerts](n8n/meta-ads-competitor-ad-alerts.json) | apify/facebook-ads-scraper: $5.80 / $3.40 | [deepmine/meta-ad-library](https://apify.com/deepmine/meta-ad-library): **$0.13 / $0.10** | **44.6x / 34x** |
-| [LinkedIn jobs hiring feed](n8n/linkedin-jobs-hiring-feed-airtable.json) | curious_coder/linkedin-jobs-scraper: $2.00 / $1.00 | [deepmine/linkedin-jobs-search](https://apify.com/deepmine/linkedin-jobs-search): **$0.06 / $0.049**, job details included | **33.3x / 20.4x** |
+| [LinkedIn jobs hiring feed](n8n/linkedin-jobs-hiring-feed-airtable.json) | curious_coder/linkedin-jobs-scraper: $2.00 / $1.00 | [deepmine/linkedin-jobs-search](https://apify.com/deepmine/linkedin-jobs-search): **$0.055 / $0.049**, job details included | **36.4x / 20.4x** |
 | [YouTube transcript research](n8n/youtube-transcripts-ai-research.json) | streamers/youtube-scraper: $4.00 / $2.40, plus $1.30 / $0.60 for the date filter | [deepmine/youtube-scraper](https://apify.com/deepmine/youtube-scraper): **$0.25 / $0.19**, subtitles and date filter included | **16x / 12.6x** before the date filter |
-| [TikTok viral and creator discovery](n8n/tiktok-viral-creator-discovery.json) | clockworks/tiktok-scraper: $3.70 / $1.70, plus $1.30 / $0.60 for each date or popularity filter | [deepmine/tiktok-search-api](https://apify.com/deepmine/tiktok-search-api): **$0.24 / $0.17**, filters included | **15.4x / 10x** before filter add-ons |
+| [TikTok viral and creator discovery](n8n/tiktok-viral-creator-discovery.json) | clockworks/tiktok-scraper: $3.70 / $1.70, plus $1.30 / $0.60 for each date or popularity filter | [deepmine/tiktok-search-api](https://apify.com/deepmine/tiktok-search-api): **$0.15 / $0.12**, filters included | **24.7x / 14.2x** before filter add-ons |
 | [Instagram Reels tracker](n8n/instagram-reels-viral-keyword-tracker.json) | apify/instagram-reel-scraper: $2.60 / $1.00 | [deepmine/instagram-reels-search](https://apify.com/deepmine/instagram-reels-search): **$0.65 / $0.49** | **4x / 2x** |
-| [Instagram influencer enrichment](n8n/instagram-influencer-profile-enrichment.json) | apify/instagram-profile-scraper: $2.60 / $1.60 | [deepmine/instagram-profile-scraper](https://apify.com/deepmine/instagram-profile-scraper): **$0.59 / $0.45**, engagement stats included | **4.4x / 3.6x** |
-| [LinkedIn profile enrichment](n8n/linkedin-profile-b2b-enrichment.json) | harvestapi/linkedin-profile-scraper: $4.00 / $3.20 | [deepmine/linkedin-profile-scraper](https://apify.com/deepmine/linkedin-profile-scraper): **$1.49 / $0.99**, no login or cookies | **2.7x / 3.2x** |
+| [Instagram influencer enrichment](n8n/instagram-influencer-profile-enrichment.json) | apify/instagram-profile-scraper: $2.60 / $1.60 | [deepmine/instagram-profile-scraper](https://apify.com/deepmine/instagram-profile-scraper): **$0.49 / $0.45**, engagement stats included | **5.3x / 3.6x** |
+| [LinkedIn profile enrichment](n8n/linkedin-profile-b2b-enrichment.json) | harvestapi/linkedin-profile-scraper: $4.00 / $3.20 | [deepmine/linkedin-profile-scraper](https://apify.com/deepmine/linkedin-profile-scraper): **$0.29 / $0.29**, no login or cookies | **13.8x / 11x** |
 | [Google rank tracker](n8n/google-serp-rank-monitor.json) | apify/google-search-scraper: $4.50 / $1.80 per 1,000 results pages | [deepmine/google-search-scraper](https://apify.com/deepmine/google-search-scraper): **$0.18 / $0.12** per 1,000 results, about $1.80 / $1.20 per 1,000 pages of 10, AI Overview included | **2.5x / 1.5x** per page |
 
 None of the drop-in Actors charge a start fee. Start fees on the other Actors are left out of every number above. Free is the Apify Free plan, Business is the Business plan list price.
@@ -110,7 +110,7 @@ None of the drop-in Actors charge a start fee. Start fees on the other Actors ar
 
 | Switch | Today | After | Saved per year |
 |---|---:|---:|---:|
-| clockworks/tiktok-scraper to deepmine/tiktok-scraper | $1,700 | **$190** | $18,120 |
+| clockworks/tiktok-scraper to deepmine/tiktok-scraper | $1,700 | **$150** | $18,600 |
 | compass/crawler-google-places (details and contacts) to deepmine/google-maps-scraper | $3,600 | **$50** | $42,600 |
 | apify/facebook-posts-scraper to deepmine/facebook-posts-scraper | $2,000 | **$490** | $18,120 |
 | streamers/youtube-comments-scraper to deepmine/youtube-comments-scraper | $900 | **$60** | $10,080 |
@@ -137,7 +137,7 @@ curl -X POST "https://api.apify.com/v2/acts/deepmine~tiktok-scraper/runs?maxTota
 
 Input names that keep working, output names that carry over, and what each Actor does not do are in [docs/migrate-from-incumbents.md](docs/migrate-from-incumbents.md). It covers TikTok, Google Maps, Facebook, YouTube and Instagram.
 
-Full switch guides with same-plan price tables (Free, Starter, Scale and Business) for Google Maps, Meta Ads, LinkedIn and Indeed jobs, TikTok, Instagram, Reddit and YouTube are in [apify-drop-in-migrator/switch-guides](https://github.com/DeepMine-Research/apify-drop-in-migrator/tree/main/switch-guides).
+Full switch guides for Google Maps, Instagram, TikTok, YouTube, Facebook and Meta Ads, Reddit, Amazon, and Indeed and LinkedIn jobs are in [apify-drop-in-migrator/switch-guides](https://github.com/DeepMine-Research/apify-drop-in-migrator/tree/main/switch-guides).
 
 ## Set up a workflow in 5 minutes
 
@@ -212,7 +212,7 @@ The tests confirm each n8n workflow is valid JSON, imports inactive, holds no to
 
 **Will my downstream steps break?** Usually not. TikTok rows carry the clockworks output keys when your input uses clockworks names (set `outputFormat: "clockworks"` on deepmine/tiktok-search-api). Facebook rows follow the apify/facebook-posts-scraper shape when you set `apifyCompatible: true`. Google Maps rows keep the common Compass column names. Run one small test with the same input and compare the columns you read before you switch production.
 
-**What if prices change?** The numbers here are list prices checked December 13, 2026 (UTC). Each Actor's Pricing tab on Apify Store has the current rates.
+**What if prices change?** The numbers here are list prices checked December 21, 2026 (UTC). Each Actor's Pricing tab on Apify Store has the current rates.
 
 **Found a problem?** Open an issue in this repository.
 

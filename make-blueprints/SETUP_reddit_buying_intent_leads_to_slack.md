@@ -52,7 +52,7 @@ Edit the **Request content** of module 1:
 
 ## Cost and limits
 
-- **Apify:** $0.07 per 1,000 results on Free, $0.07 on Starter, $0.06 on Scale, $0.05 on Business, no start fee (list prices, December 13, 2026). The default run (2 phrases, up to 100 posts) costs at most $0.007 on Free.
+- **Apify:** $0.07 per 1,000 results on Free, $0.07 on Starter, $0.06 on Scale, $0.05 on Business, no start fee (list prices, December 21, 2026). The default run (2 phrases, up to 100 posts) costs at most $0.007 on Free.
 - **Spending cap:** the URL sets `maxTotalChargeUsd=0.25`, the most one run can cost. Raise it for bigger runs.
 - **Make operations:** about 3 per run plus 1 per post.
 

@@ -50,7 +50,7 @@ Edit the **Request content** of module 1:
 
 ## Cost and limits
 
-- **Apify:** $0.59 per 1,000 profiles on Free, $0.59 on Starter, $0.52 on Scale, $0.45 on Business, no start fee (list prices, December 13, 2026). The default run (3 profiles) costs at most $0.0018 on Free.
+- **Apify:** $0.49 per 1,000 profiles on Free, $0.49 on Starter, $0.47 on Scale, $0.45 on Business, no start fee (list prices, December 21, 2026). The default run (3 profiles) costs at most $0.0015 on Free.
 - **Spending cap:** the URL sets `maxTotalChargeUsd=0.25`, the most one run can cost. Raise it for bigger runs.
 - **Make operations:** about 2 per run plus 1 per profile.
 

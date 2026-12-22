@@ -53,7 +53,7 @@ Edit the **Request content** of module 1:
 
 ## Cost and limits
 
-- **Apify:** $0.24 per 1,000 videos on Free, $0.24 on Starter, $0.21 on Scale, $0.17 on Business, no start fee (list prices, December 13, 2026). The default run (up to 50 creators) costs at most $0.012 on Free.
+- **Apify:** $0.15 per 1,000 videos on Free, $0.15 on Starter, $0.14 on Scale, $0.12 on Business, no start fee (list prices, December 21, 2026). The default run (up to 50 creators) costs at most $0.0075 on Free.
 - **Spending cap:** the URL sets `maxTotalChargeUsd=0.25`, the most one run can cost. Raise it for bigger runs.
 - **Make operations:** about 2 per run plus 1 per creator.
 
