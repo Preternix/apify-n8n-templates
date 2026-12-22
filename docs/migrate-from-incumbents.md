@@ -26,6 +26,8 @@ Python ([apify-client](https://pypi.org/project/apify-client/)):
  client = ApifyClient(os.environ["APIFY_TOKEN"])
 -run = client.actor("clockworks/tiktok-scraper").call(run_input=run_input)
 +run = client.actor("deepmine/tiktok-scraper").call(run_input=run_input)
+ if not isinstance(run, dict):  # apify-client 3 returns an object
+     run = {"defaultDatasetId": run.default_dataset_id}
  items = client.dataset(run["defaultDatasetId"]).list_items().items
 ```
 
