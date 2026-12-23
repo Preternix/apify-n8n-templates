@@ -1,0 +1,505 @@
+{
+  "about": "One row per job. Everything else in this folder is built from this file by scripts/build_drop_in.py. Prices: USD per 1,000 results, [Actor you use today, drop-in Actor], per Apify plan.",
+  "pricesChecked": "December 22, 2026",
+  "capUsd": 0.1,
+  "markets": [
+    {
+      "slug": "google-maps",
+      "market": "Google Maps",
+      "unit": "places",
+      "actor": "deepmine/google-maps-scraper",
+      "actorId": "tCSAxbHnQ5BBxJOFK",
+      "title": "Google Maps Scraper",
+      "replaces": "compass/crawler-google-places",
+      "replacesName": "Compass Google Maps Scraper",
+      "prices": {
+        "Free": [
+          4.0,
+          0.07
+        ],
+        "Starter": [
+          3.0,
+          0.07
+        ],
+        "Scale": [
+          2.0,
+          0.06
+        ],
+        "Business": [
+          1.5,
+          0.05
+        ]
+      },
+      "input": {
+        "searchStringsArray": [
+          "dentist"
+        ],
+        "locationQuery": "Austin, TX",
+        "maxCrawledPlacesPerSearch": 50,
+        "language": "en",
+        "skipClosedPlaces": true,
+        "scrapeContacts": true
+      },
+      "key": "placeId",
+      "columns": [
+        "placeId",
+        "title",
+        "categoryName",
+        "phone",
+        "website",
+        "primaryEmail",
+        "address",
+        "city",
+        "state",
+        "countryCode",
+        "totalScore",
+        "reviewsCount",
+        "facebookUrl",
+        "instagramUrl",
+        "linkedinUrl",
+        "url"
+      ],
+      "kept": "Search terms, location, place limit, language, filters, `startUrls` and `placeIds` keep their names.",
+      "included": "Website emails, phones, social links, place details and every filter.",
+      "watch": "Named employee leads and AI competitor analysis are not offered.",
+      "ask": "Find 50 dentists in Austin, TX. Return name, phone, website, email and rating. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/google-maps/"
+    },
+    {
+      "slug": "instagram",
+      "market": "Instagram",
+      "unit": "posts",
+      "actor": "deepmine/instagram-scraper",
+      "actorId": "wUmOKV5HV0IaQ4r4d",
+      "title": "Instagram Scraper",
+      "replaces": "apify/instagram-scraper",
+      "replacesName": "Apify's Instagram Scraper",
+      "prices": {
+        "Free": [
+          2.7,
+          0.08
+        ],
+        "Starter": [
+          2.3,
+          0.08
+        ],
+        "Scale": [
+          1.9,
+          0.08
+        ],
+        "Business": [
+          1.5,
+          0.08
+        ]
+      },
+      "input": {
+        "directUrls": [
+          "https://www.instagram.com/nasa/",
+          "https://www.instagram.com/natgeo/"
+        ],
+        "resultsType": "posts",
+        "resultsLimit": 25,
+        "onlyPostsNewerThan": "30 days"
+      },
+      "key": "url",
+      "columns": [
+        "url",
+        "ownerUsername",
+        "type",
+        "caption",
+        "likesCount",
+        "commentsCount",
+        "videoPlayCount",
+        "timestamp",
+        "displayUrl"
+      ],
+      "kept": "`directUrls`, `resultsType`, `resultsLimit`, `onlyPostsNewerThan`, `search` and `searchType` keep their names.",
+      "included": "Posts, reels, comments and profile details at one price, date filter included.",
+      "watch": "An input with `extendOutputFunction` stops before anything is charged.",
+      "ask": "Get the last 25 posts of nasa and natgeo on Instagram with likes, comments and link. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/instagram/"
+    },
+    {
+      "slug": "tiktok",
+      "market": "TikTok",
+      "unit": "videos",
+      "actor": "deepmine/tiktok-scraper",
+      "actorId": "vWLDh80tLmggRWba3",
+      "title": "TikTok Scraper",
+      "replaces": "clockworks/tiktok-scraper",
+      "replacesName": "Clockworks TikTok Scraper",
+      "prices": {
+        "Free": [
+          3.7,
+          0.17
+        ],
+        "Starter": [
+          3.0,
+          0.17
+        ],
+        "Scale": [
+          2.3,
+          0.16
+        ],
+        "Business": [
+          1.7,
+          0.15
+        ]
+      },
+      "input": {
+        "hashtags": [
+          "booktok"
+        ],
+        "resultsPerPage": 50,
+        "oldestPostDateUnified": "30 days"
+      },
+      "key": "url",
+      "columns": [
+        "url",
+        "creator",
+        "caption",
+        "plays",
+        "likes",
+        "comments",
+        "shares",
+        "saves",
+        "followers",
+        "postedAt"
+      ],
+      "kept": "`hashtags`, `profiles`, `searchQueries`, `postURLs`, `resultsPerPage` and the date and like filters are read as they are.",
+      "included": "Date and popularity filters, sorting, and the captions TikTok already has.",
+      "watch": "Speech-to-text for videos without captions and AI summaries are not offered.",
+      "ask": "Get 50 TikTok videos for the hashtag booktok from the last 30 days, sorted by plays. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/tiktok/"
+    },
+    {
+      "slug": "youtube",
+      "market": "YouTube",
+      "unit": "videos",
+      "actor": "deepmine/youtube-scraper",
+      "actorId": "5VwXmeTWZgeo0fxXf",
+      "title": "YouTube Scraper",
+      "replaces": "streamers/youtube-scraper",
+      "replacesName": "Streamers YouTube Scraper",
+      "prices": {
+        "Free": [
+          4.0,
+          0.25
+        ],
+        "Starter": [
+          3.0,
+          0.25
+        ],
+        "Scale": [
+          2.6,
+          0.22
+        ],
+        "Business": [
+          2.4,
+          0.19
+        ]
+      },
+      "input": {
+        "searchQueries": [
+          "sourdough starter tutorial"
+        ],
+        "maxResults": 50,
+        "maxResultsShorts": 0,
+        "maxResultStreams": 0
+      },
+      "key": "url",
+      "columns": [
+        "url",
+        "title",
+        "channelName",
+        "viewCount",
+        "likes",
+        "commentsCount",
+        "duration",
+        "date",
+        "numberOfSubscribers"
+      ],
+      "kept": "`searchQueries`, `startUrls`, `maxResults`, `maxResultsShorts`, `maxResultStreams`, sorting, date and length filters keep their names.",
+      "included": "The channel date filter, and subtitles when YouTube has them.",
+      "watch": "Speech-to-text and AI summaries are not offered.",
+      "ask": "Find 50 YouTube videos about sourdough starters with views, likes and publish date. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/youtube/"
+    },
+    {
+      "slug": "linkedin-jobs",
+      "market": "LinkedIn",
+      "unit": "jobs",
+      "actor": "deepmine/linkedin-jobs-search",
+      "actorId": "0IXbIKrdAJaQ1rQVM",
+      "title": "LinkedIn Jobs Scraper",
+      "replaces": "curious_coder/linkedin-jobs-scraper",
+      "replacesName": "Curious Coder LinkedIn Jobs Scraper",
+      "prices": {
+        "Free": [
+          2.0,
+          0.055
+        ],
+        "Starter": [
+          1.0,
+          0.055
+        ],
+        "Scale": [
+          1.0,
+          0.052
+        ],
+        "Business": [
+          1.0,
+          0.049
+        ]
+      },
+      "input": {
+        "urls": [
+          "https://www.linkedin.com/jobs/search/?keywords=data%20engineer&location=United%20States&f_TPR=r604800"
+        ],
+        "limitPerSource": 50,
+        "scrapeCompany": true
+      },
+      "key": "jobId",
+      "columns": [
+        "jobId",
+        "title",
+        "company",
+        "location",
+        "workplaceType",
+        "employmentType",
+        "seniority",
+        "salary",
+        "postedAt",
+        "applicantsText",
+        "jobUrl",
+        "companyUrl",
+        "companyWebsite"
+      ],
+      "kept": "`urls`, `limitPerSource`, `scrapeCompany`, `keywords`, `location` and `datePosted` are read as they are.",
+      "included": "Full job details and company website, industry, size and headquarters.",
+      "watch": "LinkedIn can show a different top 10 on each run, so compare more than one page of jobs.",
+      "ask": "Find 50 data engineer jobs in the United States posted this week, with salary and company website. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/linkedin/"
+    },
+    {
+      "slug": "facebook-posts",
+      "market": "Facebook",
+      "unit": "posts",
+      "actor": "deepmine/facebook-posts-scraper",
+      "actorId": "XGivOUAkUfVQgA5h9",
+      "title": "Facebook Posts Scraper",
+      "replaces": "apify/facebook-posts-scraper",
+      "replacesName": "Apify's Facebook Posts Scraper",
+      "prices": {
+        "Free": [
+          5.0,
+          0.69
+        ],
+        "Starter": [
+          4.0,
+          0.69
+        ],
+        "Scale": [
+          2.5,
+          0.59
+        ],
+        "Business": [
+          2.0,
+          0.49
+        ]
+      },
+      "input": {
+        "startUrls": [
+          {
+            "url": "https://www.facebook.com/nasa"
+          },
+          {
+            "url": "https://www.facebook.com/humansofnewyork"
+          }
+        ],
+        "resultsLimit": 25
+      },
+      "key": "url",
+      "columns": [
+        "url",
+        "pageName",
+        "text",
+        "time",
+        "likes",
+        "comments",
+        "shares",
+        "viewsCount",
+        "postType"
+      ],
+      "kept": "`startUrls`, `resultsLimit`, `captionText`, `onlyPostsNewerThan` and `onlyPostsOlderThan` keep their names.",
+      "included": "The date filter and video transcripts.",
+      "watch": "In a small test of 2 posts the other Actor was faster, so pick this one for price.",
+      "ask": "Get the last 25 posts of the NASA Facebook page with likes, comments and shares. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/facebook-meta/"
+    },
+    {
+      "slug": "meta-ads",
+      "market": "Meta Ad Library",
+      "unit": "ads",
+      "actor": "deepmine/meta-ad-library",
+      "actorId": "wzZZyjZ3cBiGxpCix",
+      "title": "Facebook (Meta) Ads Library Scraper",
+      "replaces": "apify/facebook-ads-scraper",
+      "replacesName": "Apify's Facebook Ads Library Scraper",
+      "prices": {
+        "Free": [
+          5.8,
+          0.13
+        ],
+        "Starter": [
+          5.0,
+          0.13
+        ],
+        "Scale": [
+          4.2,
+          0.11
+        ],
+        "Business": [
+          3.4,
+          0.1
+        ]
+      },
+      "input": {
+        "startUrls": [
+          {
+            "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&q=protein%20powder&search_type=keyword_unordered"
+          }
+        ],
+        "resultsLimit": 50,
+        "isDetailsPerAd": false
+      },
+      "key": "adLibraryUrl",
+      "columns": [
+        "adLibraryUrl",
+        "pageName",
+        "headline",
+        "adText",
+        "landingUrl",
+        "ctaText",
+        "format",
+        "platforms",
+        "isActive",
+        "startedAt",
+        "daysActive"
+      ],
+      "kept": "`startUrls`, `resultsLimit`, `isDetailsPerAd`, `activeStatus`, `sorting` and the date filters are read as they are.",
+      "included": "Ad details with EU reach, targeting and payer data where Meta shows them.",
+      "watch": "Product prices from the advertiser's store are not read.",
+      "ask": "Find 50 active US ads about protein powder with advertiser, copy, landing page and days running. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/facebook-meta/"
+    },
+    {
+      "slug": "reddit",
+      "market": "Reddit",
+      "unit": "posts",
+      "actor": "deepmine/reddit-scraper",
+      "actorId": "avf0RUdxmNzcfNrQL",
+      "title": "Reddit Scraper",
+      "replaces": "automation-lab/reddit-scraper",
+      "replacesName": "Automation Lab Reddit Scraper",
+      "prices": {
+        "Free": [
+          1.15,
+          0.07
+        ],
+        "Starter": [
+          1.0,
+          0.07
+        ],
+        "Scale": [
+          0.78,
+          0.06
+        ],
+        "Business": [
+          0.6,
+          0.05
+        ]
+      },
+      "input": {
+        "urls": [
+          "https://www.reddit.com/r/technology/"
+        ],
+        "sort": "hot",
+        "maxPostsPerSource": 50,
+        "includeComments": false
+      },
+      "key": "url",
+      "columns": [
+        "url",
+        "communityName",
+        "username",
+        "title",
+        "body",
+        "upVotes",
+        "commentsCount",
+        "createdAt"
+      ],
+      "kept": "`urls`, `searchQueries`, `sort`, `timeFilter`, `maxPostsPerSource` and `includeComments` are read as they are.",
+      "included": "No start fee. The other Actor adds $0.003 per run.",
+      "watch": "Leave out the `mcpDestination` fields. Send rows on with n8n or Make instead.",
+      "ask": "Get the 50 hottest posts in r/technology with score, comment count and link. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/reddit/"
+    },
+    {
+      "slug": "amazon",
+      "market": "Amazon",
+      "unit": "products",
+      "actor": "deepmine/amazon-scraper",
+      "actorId": "GsN8igy4o34xIpKM8",
+      "title": "Amazon Scraper",
+      "replaces": "junglee/Amazon-crawler",
+      "replacesName": "Junglee Amazon Product Scraper",
+      "prices": {
+        "Free": [
+          5.0,
+          0.25
+        ],
+        "Starter": [
+          4.0,
+          0.25
+        ],
+        "Scale": [
+          3.5,
+          0.22
+        ],
+        "Business": [
+          3.0,
+          0.19
+        ]
+      },
+      "input": {
+        "categoryOrProductUrls": [
+          {
+            "url": "https://www.amazon.com/s?k=wireless+earbuds"
+          }
+        ],
+        "maxItemsPerStartUrl": 50,
+        "scrapeProductDetails": true
+      },
+      "key": "asin",
+      "columns": [
+        "asin",
+        "title",
+        "brand",
+        "price",
+        "listPrice",
+        "stars",
+        "reviewsCount",
+        "inStock",
+        "sellerName",
+        "bestsellerRank",
+        "url"
+      ],
+      "kept": "All 14 input fields of the Junglee Actor have the same names here.",
+      "included": "A delivery ZIP, seller offers and seller details at no extra charge.",
+      "watch": "Full review lists are not included, and detailed runs took longer in our only test.",
+      "ask": "Find 50 wireless earbuds on amazon.com with price, rating, review count and seller. Cap the run at $0.10.",
+      "guide": "https://preternix.com/switch/amazon/"
+    }
+  ]
+}

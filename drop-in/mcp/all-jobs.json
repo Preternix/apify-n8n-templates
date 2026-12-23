@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "preternix-apify": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/google-maps-scraper,deepmine/instagram-scraper,deepmine/tiktok-scraper,deepmine/youtube-scraper,deepmine/linkedin-jobs-search,deepmine/facebook-posts-scraper,deepmine/meta-ad-library,deepmine/reddit-scraper,deepmine/amazon-scraper"
+    }
+  }
+}

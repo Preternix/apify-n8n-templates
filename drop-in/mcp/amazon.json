@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-amazon": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/amazon-scraper"
+    }
+  }
+}

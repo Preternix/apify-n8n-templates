@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-instagram": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/instagram-scraper"
+    }
+  }
+}

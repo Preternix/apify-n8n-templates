@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-facebook-posts": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/facebook-posts-scraper"
+    }
+  }
+}

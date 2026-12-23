@@ -1,24 +1,34 @@
-# Apify n8n Drop-In Templates
+# Apify templates for n8n, Make, Claude and Cursor
 
-Thirteen ready-to-import n8n workflows, ten Make.com blueprints and two switch guides that move Google Maps leads, Meta Ads, LinkedIn jobs and profiles, YouTube videos and transcripts, YouTube comments, TikTok, Instagram Reels and profiles, Facebook, Reddit and Google rank tracking onto `deepmine/*` Actors on Apify. Keep your Apify account, your token and the input JSON you already use. On the same Apify plan, the list price is lower on every workflow: from **1.5x** on Google results pages to **114x** on Google Maps leads.
+**4x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies.** Change one Actor ID and keep your Apify account, your token and your input.
 
-- **30-second switch in code:** change one Actor ID. The field names of the Actor you use today keep working.
-- **5-minute setup in n8n or Make:** import a JSON file, paste your input, pick your credentials, activate.
-- **Safe by default:** every workflow imports inactive, holds no tokens, and caps each run's spend.
+```diff
+- client.actor("compass/crawler-google-places").call(run_input=run_input)
++ client.actor("deepmine/google-maps-scraper").call(run_input=run_input)
+```
 
-**All-in prices, checked December 15, 2026** (USD per 1,000 results, no start fees):
+| Job | You use today | Change to | Starter | Business | Cheaper |
+|---|---|---|---:|---:|---:|
+| Google Maps places | `compass/crawler-google-places` | [`deepmine/google-maps-scraper`](https://apify.com/deepmine/google-maps-scraper) | $3.00 to **$0.07** | $1.50 to **$0.05** | **30x** |
+| Instagram posts | `apify/instagram-scraper` | [`deepmine/instagram-scraper`](https://apify.com/deepmine/instagram-scraper) | $2.30 to **$0.08** | $1.50 to **$0.08** | **18x** |
+| TikTok videos | `clockworks/tiktok-scraper` | [`deepmine/tiktok-scraper`](https://apify.com/deepmine/tiktok-scraper) | $3.00 to **$0.17** | $1.70 to **$0.15** | **11x** |
+| YouTube videos | `streamers/youtube-scraper` | [`deepmine/youtube-scraper`](https://apify.com/deepmine/youtube-scraper) | $3.00 to **$0.25** | $2.40 to **$0.19** | **11x** |
+| LinkedIn jobs | `curious_coder/linkedin-jobs-scraper` | [`deepmine/linkedin-jobs-search`](https://apify.com/deepmine/linkedin-jobs-search) | $1.00 to **$0.055** | $1.00 to **$0.049** | **18x** |
+| Facebook posts | `apify/facebook-posts-scraper` | [`deepmine/facebook-posts-scraper`](https://apify.com/deepmine/facebook-posts-scraper) | $4.00 to **$0.69** | $2.00 to **$0.49** | **4x** |
+| Meta Ad Library ads | `apify/facebook-ads-scraper` | [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) | $5.00 to **$0.13** | $3.40 to **$0.10** | **34x** |
+| Reddit posts | `automation-lab/reddit-scraper` | [`deepmine/reddit-scraper`](https://apify.com/deepmine/reddit-scraper) | $1.00 to **$0.07** | $0.60 to **$0.05** | **12x** |
+| Amazon products | `junglee/Amazon-crawler` | [`deepmine/amazon-scraper`](https://apify.com/deepmine/amazon-scraper) | $4.00 to **$0.25** | $3.00 to **$0.19** | **15x** |
 
-| Actor | Use it for | Free | Business |
-| --- | --- | ---: | ---: |
-| [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper) | Places with emails and phones | $0.07 | $0.05 |
-| [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | Videos with transcripts | $0.17 | $0.15 |
-| [YouTube Scraper](https://apify.com/deepmine/youtube-scraper) | Videos with subtitles | $0.25 | $0.19 |
-| [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) | Jobs with job and company details | $0.055 | $0.049 |
-| [Meta Ad Library](https://apify.com/deepmine/meta-ad-library) | Ads with details and EU reach | $0.13 | $0.10 |
-| [Instagram Scraper](https://apify.com/deepmine/instagram-scraper) | Posts, reels and profiles | $0.08 | $0.08 |
-| [Reddit Scraper](https://apify.com/deepmine/reddit-scraper) | Posts, comments and users | $0.07 | $0.05 |
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and optional charges of the other Actors are left out.
 
-For comparison, `compass/crawler-google-places` lists $4.00 on Free and $1.50 on Business per 1,000 places, and `clockworks/tiktok-scraper` lists $3.70 and $1.70 per 1,000 results.
+| What you get | How many | Start here |
+|---|---:|---|
+| **Drop-in starters** for every job above: import, add your Apify token, run | 9 for n8n, 9 for Make, 9 for MCP | [drop-in](drop-in/README.md) |
+| **Full n8n workflows** with Google Sheets, Airtable and Slack | 13 | [The thirteen workflows](#the-thirteen-workflows) |
+| **Full Make scenarios** with Sheets, Slack, Airtable, OpenAI and Pinecone | 30 | [Make.com blueprints](#makecom-blueprints) |
+| **One MCP address** for Claude, Cursor and the OpenAI API | 10 Actors | [MCP quickstart](docs/mcp-quickstart.md) |
+
+Every n8n workflow imports inactive, holds no tokens and caps the spend of each run.
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
@@ -78,7 +88,7 @@ curl -sS -X POST "https://api.apify.com/v2/acts/tCSAxbHnQ5BBxJOFK/run-sync-get-d
   -d '{"searchStringsArray":["coffee shops"],"locationQuery":"Austin, TX","maxCrawledPlacesPerSearch":10}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 22, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 coffee shops in Austin.
 - [`dentist-leads-with-email.json`](examples/presets/dentist-leads-with-email.json): up to 50 Chicago dentists that publish an email address.
@@ -88,7 +98,7 @@ The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/g
 
 ## What you save
 
-List prices per 1,000 results on Apify Store, checked December 21, 2026. Your Apify plan sets the tier.
+List prices per 1,000 results on Apify Store, checked December 22, 2026. Your Apify plan sets the tier.
 
 | Workflow | Actor you use today, Free / Business | Drop-in Actor, Free / Business | Lower by, Free / Business |
 |---|---|---|---:|
@@ -178,7 +188,7 @@ Each file also carries these steps in a yellow overview note on the canvas, with
 
 ## Make.com blueprints
 
-Prefer Make? [`make-blueprints/`](make-blueprints/README.md) has ten scenarios, each with a setup guide:
+Prefer Make? [`make-blueprints/`](make-blueprints/README.md) has 30 scenarios. These ten come with a setup guide:
 
 | Blueprint | Actor | What it does | Spend cap per run |
 |---|---|---|---:|
@@ -193,28 +203,31 @@ Prefer Make? [`make-blueprints/`](make-blueprints/README.md) has ten scenarios, 
 | [LinkedIn profile enrichment to Sheets](make-blueprints/make_linkedin_profile_enrichment_to_sheets.json) ([setup](make-blueprints/SETUP_linkedin_profile_enrichment_to_sheets.md)) | deepmine/linkedin-profile-scraper | One row per profile with name, headline, job title, company and seniority, no login | $0.50 |
 | [Google rank tracker to Sheets](make-blueprints/make_google_serp_rank_tracker_to_sheets.json) ([setup](make-blueprints/SETUP_google_serp_rank_tracker_to_sheets.md)) | deepmine/google-search-scraper | One row per day for each organic result on your domain | $0.25 |
 
-They use Make's standard HTTP module with your Apify API token, run at 512 MB and cap every Apify call with `maxTotalChargeUsd`. They are checked offline by the tests below but have not been import-tested in a Make account yet, so tell us in an issue if one does not import cleanly.
+[Twenty more](make-blueprints/README.md#twenty-more-scenarios) cover Airbnb, Amazon, LinkedIn, TikTok Shop, Zillow and others, with OpenAI, Pinecone, Slack and email steps.
+
+All of them use Make's standard HTTP module with your Apify API token and cap every Apify call with `maxTotalChargeUsd`. They are checked offline by the tests below but have not been import-tested in a Make account yet, so tell us in an issue if one does not import cleanly.
 
 ## Use the same Actors from an AI assistant
 
-[docs/mcp-quickstart.md](docs/mcp-quickstart.md) has one Apify MCP URL for Claude, Cursor and the OpenAI Responses API, a short instruction block for your assistant, and ready tool calls for Google Maps, TikTok, Instagram, YouTube, YouTube comments, Facebook and Reddit.
+[docs/mcp-quickstart.md](docs/mcp-quickstart.md) has one Apify MCP URL for Claude, Cursor and the OpenAI Responses API, a short instruction block for your assistant, and ready tool calls for Google Maps, TikTok, Instagram, YouTube, LinkedIn jobs, Facebook, Meta ads, Reddit and Amazon. For one job at a time, copy a file from [drop-in/mcp](drop-in/README.md#claude-and-cursor-add-one-mcp-address).
 
 ## Check the files yourself
 
 ```bash
 python3 -m unittest discover -s tests -v
 node scripts/check-code-nodes.mjs
+python3 scripts/check_live_prices.py
 ```
 
-The tests confirm each n8n workflow is valid JSON, imports inactive, holds no tokens or credential IDs, connects only to nodes that exist, and caps spend on every Apify call. For the Make blueprints they check valid JSON, unique module IDs, references only to modules that exist, no stored connections or IDs, and a spend cap on every Apify call. The script compiles every n8n Code node.
+The tests confirm each n8n workflow is valid JSON, imports inactive, holds no tokens or credential IDs, connects only to nodes that exist, and caps spend on every Apify call. For the Make blueprints they check valid JSON, unique module IDs, references only to modules that exist, no stored connections or IDs, and a spend cap on every Apify call. The second command compiles every n8n Code node. The third compares the drop-in prices and Actor IDs with the public Apify Store API. None of them starts an Actor.
 
 ## FAQ
 
-**Do I need a TikTok, Google, Facebook, Instagram, LinkedIn, YouTube or Reddit login?** No. These Actors read public data only. You only need an Apify account.
+**Do I need a TikTok, Google, Facebook, Instagram, LinkedIn, YouTube, Reddit or Amazon login?** No. These Actors read public data only. You only need an Apify account.
 
 **Will my downstream steps break?** Usually not. TikTok rows carry the clockworks output keys when your input uses clockworks names (set `outputFormat: "clockworks"` on deepmine/tiktok-search-api). Facebook rows follow the apify/facebook-posts-scraper shape when you set `apifyCompatible: true`. Google Maps rows keep the common Compass column names. Run one small test with the same input and compare the columns you read before you switch production.
 
-**What if prices change?** The numbers here are list prices checked December 21, 2026 (UTC). Each Actor's Pricing tab on Apify Store has the current rates.
+**What if prices change?** The numbers here are list prices checked December 22, 2026. Each Actor's Pricing tab on Apify Store has the current rates.
 
 **Found a problem?** Open an issue in this repository.
 

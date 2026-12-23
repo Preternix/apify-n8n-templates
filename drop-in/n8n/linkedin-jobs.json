@@ -1,0 +1,403 @@
+{
+  "name": "LinkedIn data to CSV (drop-in for curious_coder/linkedin-jobs-scraper)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7f5ddc36-d7e1-5761-9551-3f82acb7d19f",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "ade675f0-80f3-5d10-9a1c-1eb38dd498cf",
+      "name": "Every Monday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Paste the input you already use for curious_coder/linkedin-jobs-scraper here. The names below work on both Actors.\nreturn [{\n  json: {\n    // The most one run can cost, in USD.\n    maxChargeUsd: 0.10,\n    // Rows to read from the finished run.\n    maxRows: 1000,\n    // Columns in the CSV, in this order. Use [] to keep every column.\n    columns: ['jobId', 'title', 'company', 'location', 'workplaceType', 'employmentType', 'seniority', 'salary', 'postedAt', 'applicantsText', 'jobUrl', 'companyUrl', 'companyWebsite'],\n    input: {\n      \"urls\": [\n        \"https://www.linkedin.com/jobs/search/?keywords=data%20engineer&location=United%20States&f_TPR=r604800\"\n      ],\n      \"limitPerSource\": 50,\n      \"scrapeCompany\": true\n    },\n  },\n}];\n"
+      },
+      "id": "6ecff573-757d-5fa1-811f-dfa4221e383b",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/acts/0IXbIKrdAJaQ1rQVM/runs?timeout=1800&memory=512&maxTotalChargeUsd={{ $json.maxChargeUsd }}",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.input) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "27e88a6b-342a-5340-840d-27517409c2ff",
+      "name": "Start Actor Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/actor-runs/{{ $json.data.id }}?waitForFinish=60",
+        "options": {
+          "timeout": 75000
+        }
+      },
+      "id": "5995bcb6-3673-521b-817d-e578c3e448a5",
+      "name": "Get Run Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a8920a38-4afc-5685-9fbf-8badbf54daac",
+              "leftValue": "={{ ['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING'].includes($json.data.status) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c4d6cbd6-b656-5123-99ba-98fb72127216",
+      "name": "Run Still Active?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "d49ce803-eeda-5655-b856-ab98a5eae952",
+      "name": "Wait 5 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -100
+      ],
+      "webhookId": "b28f3ac1-206b-53e8-ac33-3f6897c4bdd3"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Continue only when the Apify run finished with a dataset.\n// TIMED-OUT keeps the rows saved before the time limit, so they are still read.\nconst run = $input.first().json.data;\nif (!run || !run.id) throw new Error('Apify did not return run details.');\nif (!['SUCCEEDED', 'TIMED-OUT'].includes(run.status) || !run.defaultDatasetId) {\n  throw new Error(`Apify run ${run.id} ended with ${run.status}. Log: https://console.apify.com/view/runs/${run.id}`);\n}\nreturn [{ json: { runId: run.id, status: run.status, datasetId: run.defaultDatasetId } }];\n"
+      },
+      "id": "69984142-ada5-53e6-96b6-3bd6621e27b9",
+      "name": "Check Run Finished",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.datasetId }}/items?clean=true&format=json&limit={{ $('Settings').first().json.maxRows }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "773eb126-26a1-53e6-b2ef-fd0e36ccd037",
+      "name": "Read Dataset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Keep the chosen columns. Lists and objects become text so every value fits in one CSV cell.\nconst { columns } = $('Settings').first().json;\nconst cell = (v) => (v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : v);\nconst out = [];\nfor (const item of $input.all()) {\n  const rows = item.json.body;\n  if (!Array.isArray(rows)) throw new Error('Expected an array of dataset rows from Apify.');\n  for (const row of rows) {\n    if (row.noResults === true) continue;\n    const names = columns.length ? columns : Object.keys(row);\n    out.push({ json: Object.fromEntries(names.map((name) => [name, cell(row[name])])) });\n  }\n}\nif (!out.length) throw new Error('The run finished without rows. Check the input in Settings.');\nreturn out;\n"
+      },
+      "id": "7408fc27-04e9-59ff-824d-fe6472ba07b5",
+      "name": "Pick Columns",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "linkedin-jobs.csv"
+        }
+      },
+      "id": "6f3a77b7-7944-5b4b-90fb-8abeb21ca292",
+      "name": "Save as CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## LinkedIn data to CSV, 18x cheaper than curious_coder/linkedin-jobs-scraper\n\nRuns [LinkedIn Jobs Scraper](https://apify.com/deepmine/linkedin-jobs-search) on Apify and gives you a CSV file. It reads the same input as [curious_coder/linkedin-jobs-scraper](https://apify.com/curious_coder/linkedin-jobs-scraper).\n\n**Price per 1,000 jobs:** $0.055 on Starter (was $1.00), $0.049 on Business (was $1.00). $0 start fee. No login or cookies. List prices, checked December 22, 2026.\n\n### Already calling curious_coder/linkedin-jobs-scraper from n8n?\nChange one part of the URL: `curious_coder~linkedin-jobs-scraper` to `deepmine~linkedin-jobs-search`. Your input stays.\n\n### How it works\n1. **Settings** holds your input, the spend cap and the columns.\n2. The workflow starts the run, waits for it and reads the rows.\n3. **Save as CSV** gives you `linkedin-jobs.csv` to download or pass on.\n\n### Setup\n1. Create an **HTTP Bearer Auth** credential with your Apify API token (Apify Console, Settings, API and Integrations).\n2. Select it on **Start Actor Run**, **Get Run Status** and **Read Dataset**.\n3. Click **Execute workflow**. Activate it to run every Monday.",
+        "height": 800,
+        "width": 520,
+        "color": 1
+      },
+      "id": "4acd2070-6959-5c2c-8f4b-48c7b56c7a08",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Start the run\nYour input and the spend cap are in Settings.",
+        "height": 460,
+        "width": 640,
+        "color": 7
+      },
+      "id": "07ad375b-f433-5c39-a667-34d95637bc41",
+      "name": "Note: Start the run",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Wait for the run\nA failed run stops here with a link to its log.",
+        "height": 620,
+        "width": 640,
+        "color": 7
+      },
+      "id": "c7e0c44a-e6f7-5f3f-991b-9c7816badff9",
+      "name": "Note: Wait for the run",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        620,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Read the rows\nAdd Google Sheets, Slack or a CRM node after Pick Columns to send rows on.",
+        "height": 320,
+        "width": 660,
+        "color": 7
+      },
+      "id": "02a9431d-c00c-5aa0-85ef-03398127f049",
+      "name": "Note: Read the rows",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Monday": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Start Actor Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Actor Run": {
+      "main": [
+        [
+          {
+            "node": "Get Run Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Run Status": {
+      "main": [
+        [
+          {
+            "node": "Run Still Active?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Get Run Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Run Finished": {
+      "main": [
+        [
+          {
+            "node": "Read Dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Dataset": {
+      "main": [
+        [
+          {
+            "node": "Pick Columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Columns": {
+      "main": [
+        [
+          {
+            "node": "Save as CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Still Active?": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Run Finished",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "executionTimeout": 2400
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

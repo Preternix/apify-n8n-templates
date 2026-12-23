@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-google-maps": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/google-maps-scraper"
+    }
+  }
+}

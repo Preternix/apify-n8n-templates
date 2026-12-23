@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-tiktok": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/tiktok-scraper"
+    }
+  }
+}

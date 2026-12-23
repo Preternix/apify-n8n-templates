@@ -3,12 +3,13 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const dir = join(dirname(fileURLToPath(import.meta.url)), '..', 'n8n');
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 let checked = 0;
 let failed = 0;
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.json')).sort()) {
-  const workflow = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+const files = ['n8n', join('drop-in', 'n8n')].flatMap((dir) => readdirSync(join(root, dir)).filter((f) => f.endsWith('.json')).sort().map((f) => join(dir, f)));
+for (const file of files) {
+  const workflow = JSON.parse(readFileSync(join(root, file), 'utf8'));
   for (const node of workflow.nodes) {
     if (node.type !== 'n8n-nodes-base.code') continue;
     try {

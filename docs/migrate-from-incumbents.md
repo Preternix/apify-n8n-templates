@@ -1,8 +1,10 @@
 # Switch Scrapers in One Line: Migration Cheatsheet
 
+**4x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies.**
+
 Move a TikTok, Google Maps, Facebook, YouTube or Instagram pipeline to a lower bill by changing one Actor ID. Your saved input JSON keeps working, because each Actor below reads the input names of the scraper you use today.
 
-All prices are Apify Store list prices per 1,000 results as of December 21, 2026. Your Apify plan sets the tier (Free, Starter, Scale, Business). Check each Pricing tab before you switch.
+All prices are Apify Store list prices per 1,000 results as of December 22, 2026. Your Apify plan sets the tier (Free, Starter, Scale, Business). Check each Pricing tab before you switch.
 
 ## Monthly bill at 1,000,000 results
 

@@ -1,8 +1,8 @@
 # Social and Maps Data in Your AI Assistant: Apify MCP Quickstart
 
-Give Claude, Cursor or an OpenAI agent live public data from Google Maps, TikTok, Instagram, YouTube, Facebook and Reddit. One MCP URL, seven Actors, pay per result, no platform logins.
+Give Claude, Cursor or an OpenAI agent live public data from Google Maps, TikTok, Instagram, YouTube, LinkedIn jobs, Facebook, Meta ads, Reddit and Amazon. **One MCP address, ten Actors, 4x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies for the sites.**
 
-Prices below are list prices per 1,000 results as of December 21, 2026. Your Apify plan sets your tier. Check each Actor's Pricing tab for current rates.
+Prices below are list prices per 1,000 results as of December 22, 2026. Your Apify plan sets your tier. Check each Actor's Pricing tab for current rates. YouTube comments are 15x to 20x cheaper than `streamers/youtube-comments-scraper`; the [drop-in table](../drop-in/README.md#pick-your-job) lists the other nine side by side.
 
 | Platform | Actor | Best for | Free / Business per 1,000 |
 |---|---|---|---|
@@ -13,15 +13,18 @@ Prices below are list prices per 1,000 results as of December 21, 2026. Your Api
 | YouTube comments | [deepmine/youtube-comments-scraper](https://apify.com/deepmine/youtube-comments-scraper) | Comments with reply threads and ISO dates (estimated from the age YouTube shows) | $0.10 / $0.06 comments |
 | Facebook | [deepmine/facebook-posts-scraper](https://apify.com/deepmine/facebook-posts-scraper) | Page and profile posts, keyword search, free transcripts | $0.69 / $0.49 posts |
 | Reddit | [deepmine/reddit-scraper](https://apify.com/deepmine/reddit-scraper) | Search, subreddits, users, comments, sentiment labels | $0.07 / $0.05 results |
+| LinkedIn jobs | [deepmine/linkedin-jobs-search](https://apify.com/deepmine/linkedin-jobs-search) | Jobs by keyword, place and date, with pay and company details | $0.055 / $0.049 jobs |
+| Meta ads | [deepmine/meta-ad-library](https://apify.com/deepmine/meta-ad-library) | Ads by keyword or advertiser, with copy, landing page and days running | $0.13 / $0.10 ads |
+| Amazon | [deepmine/amazon-scraper](https://apify.com/deepmine/amazon-scraper) | Products by keyword, link or ASIN, with price, rating and seller | $0.25 / $0.19 products |
 
 None of these Actors charge a start fee, and every date filter they offer costs nothing extra.
 
 ## 1. Connect
 
-Use this server URL. It loads the Apify discovery and run tools plus the seven Actors above as tools:
+Use this server URL. It loads the Apify discovery and run tools plus the ten Actors above as tools. Leave out the Actors you do not need: fewer tools leave more room in the context window.
 
 ```text
-https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper
+https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper,deepmine/linkedin-jobs-search,deepmine/meta-ad-library,deepmine/amazon-scraper
 ```
 
 **Claude (desktop app or claude.ai):** open Settings, then Connectors, add a custom connector, paste the URL and sign in to Apify. On a setup that only reads a config file, use the `mcp-remote` bridge:
@@ -31,7 +34,7 @@ https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-ac
   "mcpServers": {
     "apify": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper"]
+      "args": ["-y", "mcp-remote", "https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper,deepmine/linkedin-jobs-search,deepmine/meta-ad-library,deepmine/amazon-scraper"]
     }
   }
 }
@@ -40,7 +43,7 @@ https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-ac
 **Claude Code:**
 
 ```bash
-claude mcp add --transport http apify "https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper"
+claude mcp add --transport http apify "https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper,deepmine/linkedin-jobs-search,deepmine/meta-ad-library,deepmine/amazon-scraper"
 ```
 
 Then run `/mcp` inside Claude Code and sign in to Apify.
@@ -51,7 +54,7 @@ Then run `/mcp` inside Claude Code and sign in to Apify.
 {
   "mcpServers": {
     "apify": {
-      "url": "https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper"
+      "url": "https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper,deepmine/linkedin-jobs-search,deepmine/meta-ad-library,deepmine/amazon-scraper"
     }
   }
 }
@@ -66,7 +69,7 @@ import os
 from openai import OpenAI
 
 client = OpenAI()
-APIFY_MCP = "https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper"
+APIFY_MCP = "https://mcp.apify.com/?tools=search-actors,fetch-actor-details,call-actor,get-actor-run,get-dataset-items,deepmine/google-maps-scraper,deepmine/tiktok-scraper,deepmine/instagram-scraper,deepmine/youtube-scraper,deepmine/youtube-comments-scraper,deepmine/facebook-posts-scraper,deepmine/reddit-scraper,deepmine/linkedin-jobs-search,deepmine/meta-ad-library,deepmine/amazon-scraper"
 
 response = client.responses.create(
     model="<YOUR_MODEL>",
@@ -89,10 +92,12 @@ Tool names can differ slightly between Apify MCP versions. Your client lists the
 Paste this into your system prompt, project instructions or `CLAUDE.md`:
 
 ```text
-When you need public data from Google Maps, TikTok, Instagram, YouTube, Facebook or Reddit:
+When you need public data from Google Maps, TikTok, Instagram, YouTube, LinkedIn jobs, Facebook,
+Meta ads, Reddit or Amazon:
 1. Pick the Actor from this list: deepmine/google-maps-scraper, deepmine/tiktok-scraper,
    deepmine/instagram-scraper, deepmine/youtube-scraper, deepmine/youtube-comments-scraper,
-   deepmine/facebook-posts-scraper, deepmine/reddit-scraper.
+   deepmine/facebook-posts-scraper, deepmine/reddit-scraper, deepmine/linkedin-jobs-search,
+   deepmine/meta-ad-library, deepmine/amazon-scraper.
 2. Call fetch-actor-details for that Actor before the first run and use only input fields it lists.
 3. Start small: 20 to 50 results per input. Always set a result limit in the input.
 4. Set a spending cap in the run options (maxTotalChargeUsd, 0.10 unless I say otherwise).
@@ -243,6 +248,59 @@ Prompt: "Find Reddit posts from this week asking for a CRM recommendation. Flag 
 
 Fields to cite: `url`, `communityName`, `title`, `body`, `upVotes`, `commentsCount`, `createdAt`, `sentiment`, `leadIntent`. Set `searchType` to `comments` to search comment text, or use `subreddits` for subreddit feeds.
 
+### LinkedIn jobs
+
+Prompt: "Find 20 remote data engineer jobs in the United States from the last week. Show company, pay and link."
+
+```json
+{
+  "actor": "deepmine/linkedin-jobs-search",
+  "input": {
+    "urls": ["https://www.linkedin.com/jobs/search/?keywords=data%20engineer&location=United%20States&f_TPR=r604800&f_WT=2"],
+    "limitPerSource": 20,
+    "scrapeCompany": true
+  },
+  "callOptions": { "memory": 512, "timeout": 300, "maxTotalChargeUsd": 0.1 }
+}
+```
+
+Fields to cite: `jobUrl`, `title`, `company`, `location`, `salary`, `postedAt`, `seniority`, `companyWebsite`. The input names of `curious_coder/linkedin-jobs-scraper` work unchanged.
+
+### Meta ads
+
+Prompt: "Show 20 active US ads about protein powder. Which ones have run the longest?"
+
+```json
+{
+  "actor": "deepmine/meta-ad-library",
+  "input": {
+    "startUrls": [{ "url": "https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=US&media_type=all&q=protein%20powder&search_type=keyword_unordered" }],
+    "resultsLimit": 20
+  },
+  "callOptions": { "memory": 512, "timeout": 300, "maxTotalChargeUsd": 0.1 }
+}
+```
+
+Fields to cite: `adLibraryUrl`, `pageName`, `adText`, `headline`, `landingUrl`, `startedAt`, `daysActive`. The input names of `apify/facebook-ads-scraper` work unchanged.
+
+### Amazon products
+
+Prompt: "Compare 20 wireless earbuds on amazon.com by price, rating and review count."
+
+```json
+{
+  "actor": "deepmine/amazon-scraper",
+  "input": {
+    "categoryOrProductUrls": [{ "url": "https://www.amazon.com/s?k=wireless+earbuds" }],
+    "maxItemsPerStartUrl": 20,
+    "scrapeProductDetails": true
+  },
+  "callOptions": { "memory": 512, "timeout": 300, "maxTotalChargeUsd": 0.1 }
+}
+```
+
+Fields to cite: `url`, `asin`, `title`, `brand`, `price`, `stars`, `reviewsCount`, `sellerName`. The input names of `junglee/Amazon-crawler` work unchanged.
+
 ## 4. Reading results
 
 When `call-actor` returns run details instead of rows, read the run's dataset:
@@ -265,7 +323,7 @@ Apify bills runs to the account you sign in with. A spending cap stops the run o
 
 ## FAQ
 
-**Do I need a TikTok, Instagram, Facebook, YouTube, Google or Reddit login?** No. These Actors read public data only.
+**Do I need a TikTok, Instagram, Facebook, YouTube, Google, LinkedIn, Reddit or Amazon login?** No. These Actors read public data only.
 
 **Can my assistant run them on a schedule?** Agents run on demand. For daily monitoring, save the input as an Apify task with a schedule, or use the n8n templates from the same kit.
 
