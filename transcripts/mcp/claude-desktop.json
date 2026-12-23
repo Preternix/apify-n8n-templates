@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "transcripts": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.apify.com/?tools=call-actor,deepmine/instagram-reel-transcript-scraper,deepmine/youtube-transcript-scraper"
+      ]
+    }
+  }
+}

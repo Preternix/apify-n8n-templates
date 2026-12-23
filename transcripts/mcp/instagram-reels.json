@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "instagram-reels-transcripts": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/instagram-reel-transcript-scraper"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "about": "One entry per transcript job. Everything else in this folder is built from this file by scripts/build_transcripts.py. Prices: USD per 1,000 rows, per Apify plan.",
+  "pricesChecked": "December 22, 2026",
+  "capUsd": 0.1,
+  "jobs": [
+    {
+      "slug": "instagram-reels",
+      "source": "instagram",
+      "market": "Instagram Reels",
+      "unit": "reels",
+      "actor": "deepmine/instagram-reel-transcript-scraper",
+      "actorId": "7Ae1kR1WSkTo8VchS",
+      "title": "Instagram Reel Transcript Scraper",
+      "prices": {"Free": 0.45, "Starter": 0.45, "Scale": 0.39, "Business": 0.29},
+      "input": {
+        "profiles": ["natgeo", "nasa"],
+        "maxReelsPerProfile": 25,
+        "onlyPostsNewerThan": "3 months"
+      },
+      "maxRows": 1000,
+      "fields": ["shortCode", "reelUrl", "authorUsername", "postedAt", "plays", "caption", "transcriptLanguage", "status", "transcript"],
+      "make": {
+        "input": {
+          "profiles": ["natgeo", "nasa"],
+          "maxReelsPerProfile": 25,
+          "onlyPostsNewerThan": "3 months"
+        },
+        "columns": ["reelUrl", "authorUsername", "postedAt", "plays", "transcriptLanguage", "transcript"],
+        "text": "transcript",
+        "filter": {"name": "Has a transcript", "conditions": [[{"a": "{{2.status}}", "b": "transcribed", "o": "text:equal"}]]}
+      },
+      "accepts": "Reel links, handles, profile links and keywords",
+      "where": "The transcript Instagram already has for a reel, as plain text without timestamps. The Actor does not transcribe audio itself.",
+      "charged": "Each reel that is returned is one charge, with or without a transcript. In a run on December 21, 2026, 10 of 20 reels from @natgeo and @nasa had one. Try 20 reels of your own creators first.",
+      "cite": "`url` opens the reel. There is no start time.",
+      "ask": "Get the transcripts of the last 20 reels from natgeo and list the main topics with links. Cap the run at $0.10."
+    },
+    {
+      "slug": "youtube",
+      "source": "youtube",
+      "market": "YouTube",
+      "unit": "transcripts",
+      "actor": "deepmine/youtube-transcript-scraper",
+      "actorId": "OWaOXhgz5ctv4lyHA",
+      "title": "YouTube Transcript Scraper",
+      "prices": {"Free": 0.39, "Starter": 0.39, "Scale": 0.35, "Business": 0.29},
+      "input": {
+        "urls": ["https://www.youtube.com/@TED"],
+        "maxVideos": 20
+      },
+      "maxRows": 200,
+      "fields": ["videoId", "videoUrl", "title", "channelName", "publishedAt", "viewCount", "languageCode", "transcript"],
+      "make": {
+        "input": {
+          "urls": ["https://www.youtube.com/@TED"],
+          "maxVideos": 20,
+          "outputFormat": "text"
+        },
+        "columns": ["videoUrl", "title", "channelName", "publishedAt", "viewCount", "languageCode", "transcriptText"],
+        "text": "transcriptText",
+        "filter": {"name": "Has a transcript", "conditions": [[{"a": "{{2.transcriptText}}", "o": "exist"}]]}
+      },
+      "accepts": "Video, Shorts, channel and playlist links, and search words",
+      "where": "The video's own captions, made by people first, then YouTube's automatic ones, with a start time for every line.",
+      "charged": "Each transcript is one charge. A video without captions is free and is listed in a separate dataset of the run.",
+      "cite": "`url` opens the video at the second the passage starts.",
+      "ask": "Get the transcripts of the 10 newest videos of the TED channel on YouTube and answer my questions with links to the right second. Cap the run at $0.10."
+    }
+  ],
+  "others": [
+    {"job": "youtube", "actor": "johnvc/YoutubeTranscripts", "Starter": 2.5, "Business": 2.0, "unit": "videos", "how": "YouTube's captions"},
+    {"job": "youtube", "actor": "pintostudio/youtube-transcript-scraper", "Starter": 10.0, "Business": 10.0, "unit": "results", "how": "YouTube's captions, one video per run"},
+    {"job": "instagram-reels", "actor": "steadyfetch/instagram-reel-transcript-scraper", "Starter": 14.0, "Business": 10.0, "unit": "transcripts", "how": "Transcribes the audio itself, with timestamps. A reel without speech is free"}
+  ],
+  "johnvc": {"Free": 2.75, "Starter": 2.5, "Scale": 2.25, "Business": 2.0}
+}

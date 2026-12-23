@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "youtube-transcripts": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/youtube-transcript-scraper"
+    }
+  }
+}

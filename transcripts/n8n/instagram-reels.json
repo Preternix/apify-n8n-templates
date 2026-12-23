@@ -1,0 +1,429 @@
+{
+  "name": "Instagram Reels transcripts to JSONL for AI search",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e80b7df7-9228-58fd-8be5-288570323002",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "1e358e49-24df-572f-afe0-652ac7d75cd0",
+      "name": "Every Monday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What to read, and how to cut it.\nreturn [{\n  json: {\n    // The most one run can cost, in USD.\n    maxChargeUsd: 0.10,\n    // Rows to read from the finished run.\n    maxRows: 1000,\n    // Longest passage, in characters, and how much of it the next passage repeats.\n    chunkChars: 1200,\n    overlapChars: 150,\n    input: {\n      \"profiles\": [\n        \"natgeo\",\n        \"nasa\"\n      ],\n      \"maxReelsPerProfile\": 25,\n      \"onlyPostsNewerThan\": \"3 months\"\n    },\n  },\n}];\n"
+      },
+      "id": "5532effb-bee1-5eff-ba7e-a7fc81900ddc",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/acts/7Ae1kR1WSkTo8VchS/runs?timeout=1800&memory=512&maxTotalChargeUsd={{ $json.maxChargeUsd }}",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.input) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "88fca697-7ac3-5515-af60-9b38dde5a032",
+      "name": "Start Actor Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/actor-runs/{{ $json.data.id }}?waitForFinish=60",
+        "options": {
+          "timeout": 75000
+        }
+      },
+      "id": "5a6fd6cd-416e-53c7-80e1-f32ba6a09e57",
+      "name": "Get Run Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "97e39889-a4a9-5ebf-8c9c-af1cc6d98609",
+              "leftValue": "={{ ['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING'].includes($json.data.status) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "cfcb390f-6b66-50ff-ba4e-6aa18e67ec6f",
+      "name": "Run Still Active?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "21667a9a-2b56-5692-a3b0-0df5cc32ee79",
+      "name": "Wait 5 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -100
+      ],
+      "webhookId": "4516a542-3ec3-5590-a0d9-2fbeb53c556c"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Continue only when the Apify run finished with a dataset.\n// TIMED-OUT keeps the rows saved before the time limit, so they are still read.\nconst run = $input.first().json.data;\nif (!run || !run.id) throw new Error('Apify did not return run details.');\nif (!['SUCCEEDED', 'TIMED-OUT'].includes(run.status) || !run.defaultDatasetId) {\n  throw new Error(`Apify run ${run.id} ended with ${run.status}. Log: https://console.apify.com/view/runs/${run.id}`);\n}\nreturn [{ json: { runId: run.id, status: run.status, datasetId: run.defaultDatasetId } }];\n"
+      },
+      "id": "0a7f59fa-2e6e-5ccd-a32f-2b900fe21fcb",
+      "name": "Check Run Finished",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.datasetId }}/items?clean=true&format=json&limit={{ $('Settings').first().json.maxRows }}&fields=shortCode,reelUrl,authorUsername,postedAt,plays,caption,transcriptLanguage,status,transcript",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "70d94b0b-a429-5c8d-8595-6c96a7f9ca33",
+      "name": "Read Dataset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One item per passage: id, text and flat metadata, the shape vector stores take.\n// With the same settings a passage keeps its ID from run to run, so an import script can upsert by it.\nconst { chunkChars, overlapChars } = $('Settings').first().json;\nif (!(chunkChars > 0) || !(overlapChars >= 0) || overlapChars >= chunkChars) {\n  throw new Error('In Settings, overlapChars must be smaller than chunkChars.');\n}\nconst tidy = (text) => text.replace(/\\s+/g, ' ').trim();\nconst size = (parts) => parts.reduce((sum, part) => sum + part.text.length, 0);\n\n// Reels without a transcript are left out. Instagram's text has no times, so it is cut at the end of a sentence.\nconst read = (row) => row.status === 'transcribed' && row.transcript ? {\n  id: `ig-${row.shortCode}`,\n  parts: (row.transcript.match(/[^.!?\\u3002\\uff01\\uff1f]*[.!?\\u3002\\uff01\\uff1f]+\\s*|[^.!?\\u3002\\uff01\\uff1f]+$/g) ?? []).map((text) => ({ text })),\n  meta: {\n    source: 'instagram', url: row.reelUrl, title: (row.caption ?? '').slice(0, 120), author: row.authorUsername,\n    publishedAt: row.postedAt, language: row.transcriptLanguage, views: row.plays,\n  },\n} : null;\n\n// A part longer than a passage is cut between words, or inside a text without spaces.\nconst short = (part) => {\n  const out = [];\n  let rest = part.text;\n  while (rest.length > chunkChars) {\n    const space = rest.lastIndexOf(' ', chunkChars - 1);\n    const cut = space > 0 ? space + 1 : chunkChars;\n    out.push({ ...part, text: rest.slice(0, cut) });\n    rest = rest.slice(cut);\n  }\n  return [...out, { ...part, text: rest }];\n};\n\nconst passages = (parts) => {\n  const out = [];\n  let open = [];\n  for (const part of parts.flatMap(short)) {\n    if (open.length && size(open) + part.text.length > chunkChars) {\n      out.push(open);\n      // Repeat the last parts of the passage that fit in overlapChars, if the next part still fits after them.\n      let from = open.length;\n      while (from > 1 && size(open.slice(from - 1)) <= overlapChars) from -= 1;\n      open = open.slice(from);\n      if (size(open) + part.text.length > chunkChars) open = [];\n    }\n    open.push(part);\n  }\n  if (open.length) out.push(open);\n  return out;\n};\n\nconst out = [];\nconst seen = new Set();\nlet rows = 0;\nfor (const item of $input.all()) {\n  if (!Array.isArray(item.json.body)) throw new Error('Expected an array of dataset rows from Apify.');\n  for (const row of item.json.body) {\n    rows += 1;\n    const doc = read(row);\n    if (!doc || seen.has(doc.id)) continue;\n    seen.add(doc.id);\n    const list = passages(doc.parts).map((parts) => ({ text: tidy(parts.map((p) => p.text).join('')), start: parts[0].start })).filter((p) => p.text);\n    list.forEach((passage, index) => {\n      const at = Number.isFinite(passage.start) ? Math.floor(passage.start) : null;\n      const url = at === null ? doc.meta.url : `${doc.meta.url}${doc.meta.url.includes('?') ? '&' : '?'}t=${at}s`;\n      out.push({ json: {\n        id: `${doc.id}-${String(index + 1).padStart(4, '0')}`,\n        text: passage.text,\n        ...doc.meta, url, ...(at === null ? {} : { startSeconds: at }), passage: index + 1, passages: list.length,\n      } });\n    });\n  }\n}\nif (!out.length) throw new Error(`None of the ${rows} rows has a transcript. Try other links in Settings.`);\nreturn out;\n"
+      },
+      "id": "99f277c4-5076-5d06-a410-7955aafd0ab1",
+      "name": "Make Passages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One JSON object per line.\nreturn [{ json: { jsonl: $input.all().map((item) => JSON.stringify(item.json)).join('\\n') + '\\n' } }];\n"
+      },
+      "id": "66d565ae-e487-52a1-badf-8694e8865f24",
+      "name": "Join Lines",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "jsonl",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "instagram-reels-transcripts.jsonl"
+        }
+      },
+      "id": "368db784-4b4c-5cf1-91e4-f287d8721c5e",
+      "name": "Save as JSONL",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Instagram Reels transcripts for AI search\n\nReads Instagram Reels transcripts on Apify, cuts them into passages and gives you a JSONL file for a vector store or an AI agent.\n\n**Price per 1,000 reels:** $0.45 on Free, $0.45 on Starter, $0.39 on Scale, $0.29 on Business. $0 start fee. No login or cookies. List prices, checked December 22, 2026.\n\n**Where the text comes from:** The transcript Instagram already has for a reel, as plain text without timestamps. The Actor does not transcribe audio itself.\n\n**What is charged:** Each reel that is returned is one charge, with or without a transcript. In a run on December 21, 2026, 10 of 20 reels from @natgeo and @nasa had one. Try 20 reels of your own creators first.\n\n### Setup\n1. Create an **HTTP Bearer Auth** credential with your Apify API token (Apify Console, Settings, API and Integrations).\n2. Select it on **Start Actor Run**, **Get Run Status** and **Read Dataset**.\n3. Put your links in **Settings** and click **Execute workflow**.\n\n### Send it to a vector store\nConnect your vector store node to **Make Passages**, set to insert documents, with your embeddings node. In its document loader, load `text` as the data and add `id`, `url`, `title`, `author` and `publishedAt` as metadata.\n\nActor: [Instagram Reel Transcript Scraper](https://apify.com/deepmine/instagram-reel-transcript-scraper)",
+        "height": 1060,
+        "width": 520,
+        "color": 1
+      },
+      "id": "c90df188-9b17-55f3-9321-63b2abe772b4",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Start the run\nYour input and the spend cap are in Settings.",
+        "height": 460,
+        "width": 640,
+        "color": 7
+      },
+      "id": "b96fa271-53ed-5e42-ba35-3f9c45a09db8",
+      "name": "Note: Start the run",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Wait for the run\nA failed run stops here with a link to its log.",
+        "height": 620,
+        "width": 640,
+        "color": 7
+      },
+      "id": "62933f8b-43df-5d9a-aacf-6645d0c0795b",
+      "name": "Note: Wait for the run",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        620,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Cut into passages\nConnect a vector store node to Make Passages to index them.",
+        "height": 320,
+        "width": 880,
+        "color": 7
+      },
+      "id": "48815cf9-b486-56de-94a4-23589af449c5",
+      "name": "Note: Read the rows",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Monday": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Start Actor Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Actor Run": {
+      "main": [
+        [
+          {
+            "node": "Get Run Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Run Status": {
+      "main": [
+        [
+          {
+            "node": "Run Still Active?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Get Run Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Run Finished": {
+      "main": [
+        [
+          {
+            "node": "Read Dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Dataset": {
+      "main": [
+        [
+          {
+            "node": "Make Passages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Passages": {
+      "main": [
+        [
+          {
+            "node": "Join Lines",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Join Lines": {
+      "main": [
+        [
+          {
+            "node": "Save as JSONL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Still Active?": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Run Finished",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "executionTimeout": 2400
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

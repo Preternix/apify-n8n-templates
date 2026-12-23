@@ -123,7 +123,10 @@ Change one part of the URL: `{m['replaces'].replace('/', '~')}` to `{m['actor'].
 3. Click **Execute workflow**. Activate it to run every Monday."""
 
 
-def n8n(m):
+def n8n(m, custom=None):
+    """The drop-in workflow of one job. build_transcripts.py passes its own Settings, last steps and notes as custom."""
+    custom = custom or {}
+
     def node(name, kind, version, position, parameters, **extra):
         return {"parameters": parameters, "id": uid(m, name), "name": name, "type": f"n8n-nodes-base.{kind}",
                 "typeVersion": version, "position": position, **extra}
@@ -137,7 +140,7 @@ def n8n(m):
     def note(name, position, content, width, height, color=7):
         return node(name, "stickyNote", 1, position, {"content": content, "height": height, "width": width, "color": color})
 
-    settings = SETTINGS.format(replaces=m["replaces"], cap=CAP, columns=json.dumps(m["columns"], ensure_ascii=False).replace('"', "'"),
+    settings = custom.get("settings") or SETTINGS.format(replaces=m["replaces"], cap=CAP, columns=json.dumps(m["columns"], ensure_ascii=False).replace('"', "'"),
                                input=js(m["input"], 2))
     active = {
         "conditions": {
@@ -164,30 +167,32 @@ def n8n(m):
              webhookId=uid(m, "wait-webhook")),
         node("Check Run Finished", "code", 2, [1100, 200], {"mode": "runOnceForAllItems", "jsCode": CHECK_RUN}),
         http("Read Dataset", [1320, 200],
-             f"={API}/datasets/{{{{ $json.datasetId }}}}/items?clean=true&format=json&limit={{{{ $('Settings').first().json.maxRows }}}}",
+             f"={API}/datasets/{{{{ $json.datasetId }}}}/items?clean=true&format=json&limit={{{{ $('Settings').first().json.maxRows }}}}{custom.get('fields', '')}",
              options={"response": {"response": {"fullResponse": True, "responseFormat": "json"}}, "timeout": 60000}),
-        node("Pick Columns", "code", 2, [1540, 200], {"mode": "runOnceForAllItems", "jsCode": PICK}),
-        node("Save as CSV", "convertToFile", 1.1, [1760, 200],
-             {"operation": "csv", "binaryPropertyName": "data", "options": {"fileName": f"{m['slug']}.csv"}}),
-        note("Overview", [-620, -260], overview(m), 520, 800, 1),
+        *(custom["steps"](node) if custom else [
+            node("Pick Columns", "code", 2, [1540, 200], {"mode": "runOnceForAllItems", "jsCode": PICK}),
+            node("Save as CSV", "convertToFile", 1.1, [1760, 200],
+                 {"operation": "csv", "binaryPropertyName": "data", "options": {"fileName": f"{m['slug']}.csv"}})]),
+        note("Overview", [-620, -260], custom.get("overview") or overview(m), 520, custom.get("overviewHeight", 800), 1),
         note("Note: Start the run", [-60, -100],
              "## 1. Start the run\nYour input and the spend cap are in Settings.", 640, 460),
         note("Note: Wait for the run", [620, -260],
              "## 2. Wait for the run\nA failed run stops here with a link to its log.", 640, 620),
         note("Note: Read the rows", [1280, 40],
-             "## 3. Read the rows\nAdd Google Sheets, Slack or a CRM node after Pick Columns to send rows on.", 660, 320),
+             custom.get("readNote") or "## 3. Read the rows\nAdd Google Sheets, Slack or a CRM node after Pick Columns to send rows on.",
+             custom.get("readWidth", 660), 320),
     ]
     links = [("Run Manually", "Settings"), ("Every Monday", "Settings"), ("Settings", "Start Actor Run"),
              ("Start Actor Run", "Get Run Status"), ("Get Run Status", "Run Still Active?"),
              ("Wait 5 Seconds", "Get Run Status"), ("Check Run Finished", "Read Dataset"),
-             ("Read Dataset", "Pick Columns"), ("Pick Columns", "Save as CSV")]
+             *(custom.get("links") or [("Read Dataset", "Pick Columns"), ("Pick Columns", "Save as CSV")])]
 
     def to(name):
         return [{"node": name, "type": "main", "index": 0}]
 
     connections = {source: {"main": [to(target)]} for source, target in links}
     connections["Run Still Active?"] = {"main": [to("Wait 5 Seconds"), to("Check Run Finished")]}
-    return {"name": f"{m['market']} data to CSV (drop-in for {m['replaces']})", "nodes": nodes, "connections": connections,
+    return {"name": custom.get("name") or f"{m['market']} data to CSV (drop-in for {m['replaces']})", "nodes": nodes, "connections": connections,
             "active": False, "settings": {"executionOrder": "v1", "timezone": "UTC", "executionTimeout": 2400},
             "pinData": {}, "meta": {"templateCredsSetupCompleted": False}, "tags": []}
 

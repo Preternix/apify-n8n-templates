@@ -24,6 +24,7 @@ USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheap
 | What you get | How many | Start here |
 |---|---:|---|
 | **Drop-in starters** for every job above: import, add your Apify token, run | 9 for n8n, 9 for Make, 9 for MCP | [drop-in](drop-in/README.md) |
+| **Instagram Reel and YouTube transcripts for AI agents**: passages with links, ready for a vector store | 2 for n8n, 2 for Make, 4 for MCP | [transcripts](transcripts/README.md) |
 | **Full n8n workflows** with Google Sheets, Airtable and Slack | 13 | [The thirteen workflows](#the-thirteen-workflows) |
 | **Full Make scenarios** with Sheets, Slack, Airtable, OpenAI and Pinecone | 30 | [Make.com blueprints](#makecom-blueprints) |
 | **One MCP address** for Claude, Cursor and the OpenAI API | 10 Actors | [MCP quickstart](docs/mcp-quickstart.md) |
@@ -31,6 +32,13 @@ USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheap
 Every n8n workflow imports inactive, holds no tokens and caps the spend of each run.
 
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+## Transcripts for AI agents and RAG
+
+[`transcripts/`](transcripts/README.md) turns Instagram Reels and YouTube videos into passages with links that you can index.
+
+- **YouTube:** from $0.29 per 1,000 transcripts, 6x cheaper than `johnvc/YoutubeTranscripts` with the same JSON. Every passage links to the second it starts. Videos without captions are free.
+- **Instagram Reels:** from $0.29 per 1,000 reels. You get the transcript Instagram already has. Some reels have none, and they still count as a row.
 
 ## Copy-paste quickstart
 
