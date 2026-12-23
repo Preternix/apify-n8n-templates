@@ -58,4 +58,29 @@ for (const p of out) {
 assert.ok(lines.every((line) => out.some((p) => p.text.includes(line.text))));
 out = await run('youtube', [video([{ start: 5.9, text: 'Hi' }], { videoUrl: 'https://youtu.be/CCC' })]);
 assert.equal(out[0].url, 'https://youtu.be/CCC?t=5s');
+
+// Broken rows and lines are left out. They never stop the run or take the place of a good row.
+out = await run('instagram-reels', [null, reel(5), reel('   '), reel('Hi.'), reel('No code.', { shortCode: null }), reel('Yes.', { shortCode: 'B' })]);
+assert.deepEqual(out.map((p) => p.text), ['Hi.', 'Yes.']);
+out = await run('youtube', [null, video([null, { start: 1 }, { start: 2, text: 'Real' }]), video([{ start: 1, text: 'No link' }], { videoId: 'N', videoUrl: null })]);
+assert.deepEqual(out.map((p) => p.text), ['Real', 'No link']);
+assert.ok(out[0].url.endsWith('&t=2s') && out[1].url === null);
+
+// The link uses the first line that says something and has a time.
+const startOf = async (transcript) => (await run('youtube', [video(transcript)]))[0].startSeconds;
+assert.equal(await startOf([{ start: 0, text: '  ' }, { start: 50, text: 'Speech' }]), 50);
+assert.equal(await startOf([{ text: 'Hello' }, { start: 42, text: 'World' }]), 42);
+assert.equal(await startOf([{ start: -3, text: 'Hello' }]), undefined);
+
+// Emoji stay whole, also with a limit of one character, and the overlap shrinks before it goes away.
+for (const chunkChars of [1, 2, 9, 10]) {
+  out = await run('instagram-reels', [reel(`A${'\u{1f600}'.repeat(10)}`)], { chunkChars, overlapChars: 0 });
+  assert.ok(out.every((p) => p.text.isWellFormed()));
+  assert.equal(out.map((p) => p.text).join(''), `A${'\u{1f600}'.repeat(10)}`);
+}
+out = await run('instagram-reels', [reel('Hi.', { caption: `${'A'.repeat(119)}\u{1f600}\u{1f600}` })]);
+assert.ok(out[0].title.isWellFormed());
+out = await run('youtube', [video(Array.from({ length: 15 }, (_, i) => ({ start: i, text: `Word${i}` })))], { chunkChars: 30, overlapChars: 25 });
+for (let i = 1; i < out.length; i += 1) assert.ok(out[i - 1].text.includes(out[i].text.split(' ')[0]), `passage ${i + 1} overlaps`);
+assert.ok(out.every((p) => p.text.length <= 30));
 console.log('Make Passages: all checks pass');

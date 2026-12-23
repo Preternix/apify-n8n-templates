@@ -39,7 +39,7 @@ Each workflow imports inactive, stops the run at $0.10 and holds no tokens.
 ## Make: one Google Sheets row per transcript
 
 1. Open **Scenarios**, **Create a new scenario**, then **...** and **Import Blueprint**. Pick a file from [`make/`](make/).
-2. In the HTTP module, replace `REPLACE_WITH_YOUR_APIFY_API_TOKEN` and keep `Bearer ` in front.
+2. In the HTTP module, replace `REPLACE_WITH_YOUR_APIFY_API_TOKEN` and keep `Bearer ` in front. Put your own handles or links in its request content.
 3. Connect Google Sheets, pick your spreadsheet and give the sheet this header row:
    - Instagram Reels: `reelUrl, authorUsername, postedAt, plays, transcriptLanguage, transcript`
    - YouTube: `videoUrl, title, channelName, publishedAt, viewCount, languageCode, transcriptText`
@@ -65,7 +65,7 @@ Then ask:
 
 ## Already using another transcript Actor?
 
-**YouTube:** 6x cheaper than `johnvc/YoutubeTranscripts` on every plan from Free to Business, and it reads the same JSON.
+**YouTube:** 6x cheaper than `johnvc/YoutubeTranscripts` on every plan from Free to Business, and it reads the same input JSON.
 
 ```diff
 - johnvc/YoutubeTranscripts
@@ -76,11 +76,11 @@ Then ask:
 |---|---|---:|---:|
 | **`deepmine/youtube-transcript-scraper`** | YouTube's captions | **$0.39** transcripts | **$0.29** transcripts |
 | `johnvc/YoutubeTranscripts` | YouTube's captions | $2.50 videos | $2.00 videos |
-| `pintostudio/youtube-transcript-scraper` | YouTube's captions, one video per run | $10.00 results | $10.00 results |
+| `pintostudio/youtube-transcript-scraper` | YouTube's captions, from one video link | $10.00 results | $10.00 results |
 | **`deepmine/instagram-reel-transcript-scraper`** | Instagram's own transcript, plain text | **$0.45** reels | **$0.29** reels |
-| `steadyfetch/instagram-reel-transcript-scraper` | Transcribes the audio itself, with timestamps. A reel without speech is free | $14.00 transcripts | $10.00 transcripts |
+| `steadyfetch/instagram-reel-transcript-scraper` | Transcribes the audio itself, with timestamps, and reads on-screen text on silent reels. Reels with neither are free | $14.00 transcripts | $10.00 transcripts |
 
-- **From johnvc:** a `channel` returns a charged transcript for every video here, up to 100 if `max_videos` is left out. `list_only` stops the run at no charge.
+- **From johnvc:** a `channel` returns a charged transcript for every video here, up to 100 if `max_videos` is left out. `list_only` stops the run at no charge. Videos without captions are free and go to a separate dataset, not into your rows. `output_formats` gives one subtitle format per run. `translate_to` uses YouTube's own translation, which YouTube often refuses; put the language code in `languages` instead.
 - **From SteadyFetch:** these two do different work. SteadyFetch listens to the audio, so it covers reels Instagram has no transcript for, and it gives timestamps. Stay there if you need either one.
 - Start fees and optional charges of the other Actors are left out. Some smaller Actors on Apify Store list lower prices.
 

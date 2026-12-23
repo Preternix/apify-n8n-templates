@@ -37,7 +37,7 @@ Every n8n workflow imports inactive, holds no tokens and caps the spend of each 
 
 [`transcripts/`](transcripts/README.md) turns Instagram Reels and YouTube videos into passages with links that you can index.
 
-- **YouTube:** from $0.29 per 1,000 transcripts, 6x cheaper than `johnvc/YoutubeTranscripts` with the same JSON. Every passage links to the second it starts. Videos without captions are free.
+- **YouTube:** from $0.29 per 1,000 transcripts, 6x cheaper than `johnvc/YoutubeTranscripts`, and it reads the same input JSON ([what differs](transcripts/README.md#already-using-another-transcript-actor)). Every passage links to the second it starts. Videos without captions are free.
 - **Instagram Reels:** from $0.29 per 1,000 reels. You get the transcript Instagram already has. Some reels have none, and they still count as a row.
 
 ## Copy-paste quickstart

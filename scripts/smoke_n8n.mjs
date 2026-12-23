@@ -13,10 +13,10 @@ import { promisify } from 'node:util';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'drop-in');
 const transcripts = join(root, '..', 'transcripts');
 const { markets: dropIns, capUsd } = JSON.parse(await readFile(join(root, 'markets.json'), 'utf8'));
-const { jobs } = JSON.parse(await readFile(join(transcripts, 'jobs.json'), 'utf8'));
+const { jobs, capUsd: transcriptCapUsd } = JSON.parse(await readFile(join(transcripts, 'jobs.json'), 'utf8'));
 const markets = [
-  ...dropIns.map((m) => ({ ...m, file: join(root, 'n8n', `${m.slug}.json`) })),
-  ...jobs.map((j) => ({ ...j, transcripts: true, file: join(transcripts, 'n8n', `${j.slug}.json`), slug: `transcripts-${j.slug}`, saved: `${j.slug}-transcripts.jsonl` })),
+  ...dropIns.map((m) => ({ ...m, capUsd, file: join(root, 'n8n', `${m.slug}.json`) })),
+  ...jobs.map((j) => ({ ...j, capUsd: transcriptCapUsd, transcripts: true, file: join(transcripts, 'n8n', `${j.slug}.json`), slug: `transcripts-${j.slug}`, saved: `${j.slug}-transcripts.jsonl` })),
 ];
 // Two made-up rows per transcript job: one with a transcript and one without.
 const transcriptRows = {
@@ -97,11 +97,11 @@ try {
         if (rows.length !== 1 || lines.length !== 1 || lines[0].url !== want || !lines[0].text) problem = `wrong passages: ${JSON.stringify(lines)}`;
         else if (file.fileName !== market.saved) problem = `wrong file name ${file.fileName}`;
         else if (call.fields !== market.fields.join()) problem = 'wrong dataset fields';
-        else if (JSON.stringify(call.input) !== JSON.stringify(market.input) || call.cap !== capUsd || call.memory !== '512') problem = 'wrong request';
+        else if (JSON.stringify(call.input) !== JSON.stringify(market.input) || call.cap !== market.capUsd || call.memory !== '512') problem = 'wrong request';
         else if (call.polls !== 2) problem = `polled ${call.polls} times`;
       } else if (rows.length !== 2 || Object.keys(rows[0].json).join() !== market.columns.join()) problem = 'wrong rows';
       else if (file.fileName !== `${market.slug}.csv` || !file.mimeType.includes('csv')) problem = 'no CSV file';
-      else if (JSON.stringify(call.input) !== JSON.stringify(market.input) || call.cap !== capUsd || call.memory !== '512') problem = 'wrong request';
+      else if (JSON.stringify(call.input) !== JSON.stringify(market.input) || call.cap !== market.capUsd || call.memory !== '512') problem = 'wrong request';
       else if (call.polls !== 2) problem = `polled ${call.polls} times`;
     } catch (error) {
       problem = `${error.message}\n${String(stderr ?? '').slice(-800)}`;

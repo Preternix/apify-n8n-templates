@@ -69,8 +69,8 @@
   ],
   "others": [
     {"job": "youtube", "actor": "johnvc/YoutubeTranscripts", "Starter": 2.5, "Business": 2.0, "unit": "videos", "how": "YouTube's captions"},
-    {"job": "youtube", "actor": "pintostudio/youtube-transcript-scraper", "Starter": 10.0, "Business": 10.0, "unit": "results", "how": "YouTube's captions, one video per run"},
-    {"job": "instagram-reels", "actor": "steadyfetch/instagram-reel-transcript-scraper", "Starter": 14.0, "Business": 10.0, "unit": "transcripts", "how": "Transcribes the audio itself, with timestamps. A reel without speech is free"}
+    {"job": "youtube", "actor": "pintostudio/youtube-transcript-scraper", "Starter": 10.0, "Business": 10.0, "unit": "results", "how": "YouTube's captions, from one video link"},
+    {"job": "instagram-reels", "actor": "steadyfetch/instagram-reel-transcript-scraper", "Starter": 14.0, "Business": 10.0, "unit": "transcripts", "how": "Transcribes the audio itself, with timestamps, and reads on-screen text on silent reels. Reels with neither are free"}
   ],
   "johnvc": {"Free": 2.75, "Starter": 2.5, "Scale": 2.25, "Business": 2.0}
 }

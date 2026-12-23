@@ -35,19 +35,20 @@ return [{{
 
 READ = {
     "instagram": """// Reels without a transcript are left out. Instagram's text has no times, so it is cut at the end of a sentence.
-const read = (row) => row.status === 'transcribed' && row.transcript ? {
+const read = (row) => row.shortCode && row.status === 'transcribed' && typeof row.transcript === 'string' ? {
   id: `ig-${row.shortCode}`,
   parts: (row.transcript.match(/[^.!?\\u3002\\uff01\\uff1f]*[.!?\\u3002\\uff01\\uff1f]+\\s*|[^.!?\\u3002\\uff01\\uff1f]+$/g) ?? []).map((text) => ({ text })),
   meta: {
-    source: 'instagram', url: row.reelUrl, title: (row.caption ?? '').slice(0, 120), author: row.authorUsername,
+    source: 'instagram', url: row.reelUrl, title: whole(String(row.caption ?? ''), 120), author: row.authorUsername,
     publishedAt: row.postedAt, language: row.transcriptLanguage, views: row.plays,
   },
 } : null;
 """,
     "youtube": """// Every line of a caption track has a start time, so each passage links to the second it starts.
-const read = (row) => Array.isArray(row.transcript) && row.transcript.length ? {
+const read = (row) => row.videoId && Array.isArray(row.transcript) ? {
   id: `yt-${row.videoId}`,
-  parts: row.transcript.map((line) => ({ text: `${line.text} `, start: line.start })),
+  parts: row.transcript.filter((line) => typeof line?.text === 'string' && line.text.trim())
+    .map((line) => ({ text: `${line.text} `, start: line.start })),
   meta: {
     source: 'youtube', url: row.videoUrl, title: row.title, author: row.channelName,
     publishedAt: row.publishedAt, language: row.languageCode, views: row.viewCount,
@@ -64,6 +65,12 @@ if (!(chunkChars > 0) || !(overlapChars >= 0) || overlapChars >= chunkChars) {
 }
 const tidy = (text) => text.replace(/\\s+/g, ' ').trim();
 const size = (parts) => parts.reduce((sum, part) => sum + part.text.length, 0);
+// The first `length` characters, without cutting an emoji in half.
+const whole = (text, length) => {
+  const code = text.charCodeAt(length - 1);
+  const half = text.length > length && code >= 0xd800 && code <= 0xdbff;
+  return text.slice(0, half ? (length > 1 ? length - 1 : length + 1) : length);
+};
 
 %(read)s
 // A part longer than a passage is cut between words, or inside a text without spaces.
@@ -72,9 +79,9 @@ const short = (part) => {
   let rest = part.text;
   while (rest.length > chunkChars) {
     const space = rest.lastIndexOf(' ', chunkChars - 1);
-    const cut = space > 0 ? space + 1 : chunkChars;
-    out.push({ ...part, text: rest.slice(0, cut) });
-    rest = rest.slice(cut);
+    const piece = space > 0 ? rest.slice(0, space + 1) : whole(rest, chunkChars);
+    out.push({ ...part, text: piece });
+    rest = rest.slice(piece.length);
   }
   return [...out, { ...part, text: rest }];
 };
@@ -85,11 +92,11 @@ const passages = (parts) => {
   for (const part of parts.flatMap(short)) {
     if (open.length && size(open) + part.text.length > chunkChars) {
       out.push(open);
-      // Repeat the last parts of the passage that fit in overlapChars, if the next part still fits after them.
+      // Repeat the last parts of the passage that fit in overlapChars and still leave room for the next part.
       let from = open.length;
       while (from > 1 && size(open.slice(from - 1)) <= overlapChars) from -= 1;
       open = open.slice(from);
-      if (size(open) + part.text.length > chunkChars) open = [];
+      while (open.length && size(open) + part.text.length > chunkChars) open = open.slice(1);
     }
     open.push(part);
   }
@@ -104,12 +111,15 @@ for (const item of $input.all()) {
   if (!Array.isArray(item.json.body)) throw new Error('Expected an array of dataset rows from Apify.');
   for (const row of item.json.body) {
     rows += 1;
-    const doc = read(row);
+    const doc = row && read(row);
     if (!doc || seen.has(doc.id)) continue;
-    seen.add(doc.id);
-    const list = passages(doc.parts).map((parts) => ({ text: tidy(parts.map((p) => p.text).join('')), start: parts[0].start })).filter((p) => p.text);
+    const list = passages(doc.parts).map((parts) => ({
+      text: tidy(parts.map((p) => p.text).join('')),
+      start: parts.find((p) => Number.isFinite(p.start) && p.start >= 0)?.start,
+    })).filter((p) => p.text);
+    if (list.length) seen.add(doc.id);
     list.forEach((passage, index) => {
-      const at = Number.isFinite(passage.start) ? Math.floor(passage.start) : null;
+      const at = doc.meta.url && passage.start !== undefined ? Math.floor(passage.start) : null;
       const url = at === null ? doc.meta.url : `${doc.meta.url}${doc.meta.url.includes('?') ? '&' : '?'}t=${at}s`;
       out.push({ json: {
         id: `${doc.id}-${String(index + 1).padStart(4, '0')}`,
@@ -212,7 +222,7 @@ def guide():
         f"Each workflow imports inactive, stops the run at {money(CAP)} and holds no tokens.", "",
         "## Make: one Google Sheets row per transcript", "",
         "1. Open **Scenarios**, **Create a new scenario**, then **...** and **Import Blueprint**. Pick a file from [`make/`](make/).",
-        "2. In the HTTP module, replace `REPLACE_WITH_YOUR_APIFY_API_TOKEN` and keep `Bearer ` in front.",
+        "2. In the HTTP module, replace `REPLACE_WITH_YOUR_APIFY_API_TOKEN` and keep `Bearer ` in front. Put your own handles or links in its request content.",
         "3. Connect Google Sheets, pick your spreadsheet and give the sheet this header row:"]
     lines += [f"   - {j['market']}: `{', '.join(j['make']['columns'])}`" for j in JOBS]
     lines += [
@@ -226,7 +236,7 @@ def guide():
     lines += [f"- \"{j['ask']}\"" for j in JOBS]
     lines += [
         "", "## Already using another transcript Actor?", "",
-        f"**YouTube:** {multiple} cheaper than `johnvc/YoutubeTranscripts` on every plan from Free to Business, and it reads the same JSON.", "",
+        f"**YouTube:** {multiple} cheaper than `johnvc/YoutubeTranscripts` on every plan from Free to Business, and it reads the same input JSON.", "",
         "```diff", "- johnvc/YoutubeTranscripts", f"+ {yt['actor']}", "```", "",
         "| Actor | Where the text comes from | Starter, per 1,000 | Business, per 1,000 |", "|---|---|---:|---:|"]
     for job in (yt, ig):
@@ -234,7 +244,7 @@ def guide():
         lines.append(f"| **`{job['actor']}`** | {own} | **{money(job['prices']['Starter'])}** {job['unit']} | **{money(job['prices']['Business'])}** {job['unit']} |")
         lines += [f"| `{o['actor']}` | {o['how']} | {money(o['Starter'])} {o['unit']} | {money(o['Business'])} {o['unit']} |" for o in others[job["slug"]]]
     lines += [
-        "", "- **From johnvc:** a `channel` returns a charged transcript for every video here, up to 100 if `max_videos` is left out. `list_only` stops the run at no charge.",
+        "", "- **From johnvc:** a `channel` returns a charged transcript for every video here, up to 100 if `max_videos` is left out. `list_only` stops the run at no charge. Videos without captions are free and go to a separate dataset, not into your rows. `output_formats` gives one subtitle format per run. `translate_to` uses YouTube's own translation, which YouTube often refuses; put the language code in `languages` instead.",
         "- **From SteadyFetch:** these two do different work. SteadyFetch listens to the audio, so it covers reels Instagram has no transcript for, and it gives timestamps. Stay there if you need either one.",
         "- Start fees and optional charges of the other Actors are left out. Some smaller Actors on Apify Store list lower prices.", "",
         "## Check them yourself", "",
