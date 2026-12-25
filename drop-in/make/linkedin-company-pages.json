@@ -1,0 +1,131 @@
+{
+  "name": "LinkedIn data to Google Sheets (drop-in for harvestapi/linkedin-company)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/acts/we24hTchRb5ymJZZl/run-sync-get-dataset-items?timeout=280&memory=512&maxTotalChargeUsd=0.10&format=json&clean=true&fields=name,website,industry,companySize,employeeCount,followerCount,foundedYear,headquarters,tagline,linkedinUrl",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer REPLACE_WITH_YOUR_APIFY_API_TOKEN"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "parseResponse": true,
+        "authUser": "",
+        "authPass": "",
+        "timeout": "300",
+        "shareCookies": false,
+        "ca": "",
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "useMtls": false,
+        "contentType": "application/json",
+        "data": "{\n  \"companies\": [\n    \"https://www.linkedin.com/company/stripe\",\n    \"https://www.linkedin.com/company/notionhq\"\n  ]\n}",
+        "followAllRedirects": false
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Run LinkedIn Company Pages Scraper"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "builtin:BasicFeeder",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "array": "{{1.data}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0,
+          "name": "One bundle per row"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "filter": {
+        "name": "Has data",
+        "conditions": [
+          [
+            {
+              "a": "{{2.linkedinUrl}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "spreadsheetId": "REPLACE_WITH_YOUR_SPREADSHEET_ID",
+        "sheetId": "Sheet1",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "insertUnformatted": false,
+        "values": {
+          "0": "{{2.name}}",
+          "1": "{{2.website}}",
+          "2": "{{2.industry}}",
+          "3": "{{2.companySize}}",
+          "4": "{{2.employeeCount}}",
+          "5": "{{2.followerCount}}",
+          "6": "{{2.foundedYear}}",
+          "7": "{{2.headquarters}}",
+          "8": "{{2.tagline}}",
+          "9": "{{2.linkedinUrl}}"
+        }
+      },
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0,
+          "name": "Add the row to Google Sheets"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "slots": null,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

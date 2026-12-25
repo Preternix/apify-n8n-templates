@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-linkedin-company-pages": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/linkedin-company-pages"
+    }
+  }
+}

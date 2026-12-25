@@ -1,6 +1,6 @@
 # Drop-in templates for n8n, Make, Claude and Cursor
 
-**4x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies.** Change one Actor ID and keep your input.
+**5x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies.** Change one Actor ID and keep your input.
 
 ```diff
 - https://api.apify.com/v2/acts/compass~crawler-google-places/runs
@@ -9,7 +9,7 @@
 
 ## Pick your job
 
-USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down.
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down.
 
 | Job | You use today | Change to | Starter | Business | Cheaper | Files |
 |---|---|---|---:|---:|---:|---|
@@ -18,10 +18,22 @@ USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheap
 | TikTok videos | `clockworks/tiktok-scraper` | [`deepmine/tiktok-scraper`](https://apify.com/deepmine/tiktok-scraper) | $3.00 to **$0.17** | $1.70 to **$0.15** | **11x** | [n8n](n8n/tiktok.json), [Make](make/tiktok.json), [MCP](mcp/tiktok.json) |
 | YouTube videos | `streamers/youtube-scraper` | [`deepmine/youtube-scraper`](https://apify.com/deepmine/youtube-scraper) | $3.00 to **$0.25** | $2.40 to **$0.19** | **11x** | [n8n](n8n/youtube.json), [Make](make/youtube.json), [MCP](mcp/youtube.json) |
 | LinkedIn jobs | `curious_coder/linkedin-jobs-scraper` | [`deepmine/linkedin-jobs-search`](https://apify.com/deepmine/linkedin-jobs-search) | $1.00 to **$0.055** | $1.00 to **$0.049** | **18x** | [n8n](n8n/linkedin-jobs.json), [Make](make/linkedin-jobs.json), [MCP](mcp/linkedin-jobs.json) |
-| Facebook posts | `apify/facebook-posts-scraper` | [`deepmine/facebook-posts-scraper`](https://apify.com/deepmine/facebook-posts-scraper) | $4.00 to **$0.69** | $2.00 to **$0.49** | **4x** | [n8n](n8n/facebook-posts.json), [Make](make/facebook-posts.json), [MCP](mcp/facebook-posts.json) |
+| Facebook posts | `apify/facebook-posts-scraper` | [`deepmine/facebook-posts-scraper`](https://apify.com/deepmine/facebook-posts-scraper) | $4.00 to **$0.45** | $2.00 to **$0.34** | **5x** | [n8n](n8n/facebook-posts.json), [Make](make/facebook-posts.json), [MCP](mcp/facebook-posts.json) |
 | Meta Ad Library ads | `apify/facebook-ads-scraper` | [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) | $5.00 to **$0.13** | $3.40 to **$0.10** | **34x** | [n8n](n8n/meta-ads.json), [Make](make/meta-ads.json), [MCP](mcp/meta-ads.json) |
 | Reddit posts | `automation-lab/reddit-scraper` | [`deepmine/reddit-scraper`](https://apify.com/deepmine/reddit-scraper) | $1.00 to **$0.07** | $0.60 to **$0.05** | **12x** | [n8n](n8n/reddit.json), [Make](make/reddit.json), [MCP](mcp/reddit.json) |
 | Amazon products | `junglee/Amazon-crawler` | [`deepmine/amazon-scraper`](https://apify.com/deepmine/amazon-scraper) | $4.00 to **$0.25** | $3.00 to **$0.19** | **15x** | [n8n](n8n/amazon.json), [Make](make/amazon.json), [MCP](mcp/amazon.json) |
+
+### Five more jobs, new prices since December 24, 2026
+
+Here the Actor on the left is one people switch from, not always the most used one. Two of these jobs need a field renamed, see below.
+
+| Job | You use today | Change to | Starter | Business | Cheaper | Files |
+|---|---|---|---:|---:|---:|---|
+| TikTok Shop best sellers | `lergassy/tiktok-shop-top-products-scraper` | [`deepmine/tiktok-shop-winning-products`](https://apify.com/deepmine/tiktok-shop-winning-products) | $3.00 to **$0.99** | $3.00 to **$0.69** | **3x** | [n8n](n8n/tiktok-shop-best-sellers.json), [Make](make/tiktok-shop-best-sellers.json), [MCP](mcp/tiktok-shop-best-sellers.json) |
+| TikTok Shop products by keyword | `pratikdani/tiktok-shop-search-scraper` | [`deepmine/tiktok-shop-search-pro`](https://apify.com/deepmine/tiktok-shop-search-pro) | $12.00 to **$0.39** | $9.00 to **$0.27** | **30x** | [n8n](n8n/tiktok-shop-search.json), [Make](make/tiktok-shop-search.json), [MCP](mcp/tiktok-shop-search.json) |
+| TikTok followers | `clockworks/tiktok-followers-scraper` | [`deepmine/tiktok-followers-scraper`](https://apify.com/deepmine/tiktok-followers-scraper) | $1.00 to **$0.12** | $1.00 to **$0.09** | **8x** | [n8n](n8n/tiktok-followers.json), [Make](make/tiktok-followers.json), [MCP](mcp/tiktok-followers.json) |
+| LinkedIn jobs at companies you name | `valig/linkedin-jobs-scraper` | [`deepmine/linkedin-company-jobs-scraper`](https://apify.com/deepmine/linkedin-company-jobs-scraper) | $0.36 to **$0.16** | $0.28 to **$0.12** | **2x** | [n8n](n8n/linkedin-company-jobs.json), [Make](make/linkedin-company-jobs.json), [MCP](mcp/linkedin-company-jobs.json) |
+| LinkedIn companies | `harvestapi/linkedin-company` | [`deepmine/linkedin-company-pages`](https://apify.com/deepmine/linkedin-company-pages) | $4.00 to **$0.40** | $2.50 to **$0.29** | **8x** | [n8n](n8n/linkedin-company-pages.json), [Make](make/linkedin-company-pages.json), [MCP](mcp/linkedin-company-pages.json) |
 
 Start fees and optional charges of the other Actors are left out, so their real bill can be higher. Some smaller Actors on Apify Store list lower prices for a single job.
 
@@ -50,7 +62,7 @@ The scenario waits up to 5 minutes for the rows. The tests check the blueprints 
 | Cursor | `~/.cursor/mcp.json` or `.cursor/mcp.json` | Any file from [`mcp/`](mcp/) |
 | Claude Desktop config file | Settings, Developer, Edit Config | [`mcp/claude-desktop.json`](mcp/claude-desktop.json), needs Node.js |
 
-All 9 jobs in one address:
+The first 9 jobs in one address:
 
 ```text
 https://mcp.apify.com/?tools=call-actor,deepmine/google-maps-scraper,deepmine/instagram-scraper,deepmine/tiktok-scraper,deepmine/youtube-scraper,deepmine/linkedin-jobs-search,deepmine/facebook-posts-scraper,deepmine/meta-ad-library,deepmine/reddit-scraper,deepmine/amazon-scraper
@@ -140,7 +152,7 @@ https://mcp.apify.com/?tools=call-actor,deepmine/google-maps-scraper,deepmine/in
 - **Header row for Make:** `jobId, title, company, location, workplaceType, employmentType, seniority, salary, postedAt, applicantsText, jobUrl, companyUrl, companyWebsite`
 - **Files:** [n8n](n8n/linkedin-jobs.json), [Make](make/linkedin-jobs.json), [MCP](mcp/linkedin-jobs.json). [Switch guide](https://preternix.com/switch/linkedin/)
 
-### Facebook posts: 4x cheaper than Apify's Facebook Posts Scraper
+### Facebook posts: 5x cheaper than Apify's Facebook Posts Scraper
 
 ```diff
 - apify/facebook-posts-scraper
@@ -148,7 +160,7 @@ https://mcp.apify.com/?tools=call-actor,deepmine/google-maps-scraper,deepmine/in
 ```
 
 - **Permanent Actor ID:** `XGivOUAkUfVQgA5h9`
-- **Price per 1,000:** Free $5.00 to **$0.69**, Starter $4.00 to **$0.69**, Scale $2.50 to **$0.59**, Business $2.00 to **$0.49**.
+- **Price per 1,000:** Free $5.00 to **$0.45**, Starter $4.00 to **$0.45**, Scale $2.50 to **$0.40**, Business $2.00 to **$0.34**.
 - **Your input stays:** `startUrls`, `resultsLimit`, `captionText`, `onlyPostsNewerThan` and `onlyPostsOlderThan` keep their names.
 - **Included in the price:** The date filter and video transcripts.
 - **Know before you switch:** In a small test of 2 posts the other Actor was faster, so pick this one for price.
@@ -203,6 +215,86 @@ https://mcp.apify.com/?tools=call-actor,deepmine/google-maps-scraper,deepmine/in
 - **Ask your assistant:** "Find 50 wireless earbuds on amazon.com with price, rating, review count and seller. Cap the run at $0.10."
 - **Header row for Make:** `asin, title, brand, price, listPrice, stars, reviewsCount, inStock, sellerName, bestsellerRank, url`
 - **Files:** [n8n](n8n/amazon.json), [Make](make/amazon.json), [MCP](mcp/amazon.json). [Switch guide](https://preternix.com/switch/amazon/)
+
+### TikTok Shop best sellers: 3x cheaper than Lergassy TikTok Shop Top Products Scraper
+
+```diff
+- lergassy/tiktok-shop-top-products-scraper
++ deepmine/tiktok-shop-winning-products
+```
+
+- **Permanent Actor ID:** `J3GwWpk0ACinieeCS`
+- **Price per 1,000:** Free $3.00 to **$0.99**, Starter $3.00 to **$0.99**, Scale $3.00 to **$0.85**, Business $3.00 to **$0.69**.
+- **Rename:** `keywords` keeps its name. `maxResultsPerSource` becomes `maxResults`, which counts for the whole list.
+- **Included in the price:** The 0 to 100 score with its parts, estimated GMV, shop and a list of sellers.
+- **Know before you switch:** Units sold are lifetime totals in the US store. For 7 and 28 day sales, use `deepmine/tiktok-shop-scraper`, which reads the whole Lergassy input.
+- **Ask your assistant:** "Find the 50 best-selling lip glosses on TikTok Shop with price, units sold and rating. Cap the run at $0.10."
+- **Header row for Make:** `rank, score, name, price, sold, rating, reviewCount, estimatedGmv, shopName, sourceKeyword, productUrl`
+- **Files:** [n8n](n8n/tiktok-shop-best-sellers.json), [Make](make/tiktok-shop-best-sellers.json), [MCP](mcp/tiktok-shop-best-sellers.json). [Switch guide](https://preternix.com/alternatives/lergassy/)
+
+### TikTok Shop products by keyword: 30x cheaper than Pratik Dani TikTok Shop Search Scraper
+
+```diff
+- pratikdani/tiktok-shop-search-scraper
++ deepmine/tiktok-shop-search-pro
+```
+
+- **Permanent Actor ID:** `Hr1hjEAGdYMr1RbUj`
+- **Price per 1,000:** Free $15.00 to **$0.39**, Starter $12.00 to **$0.39**, Scale $10.00 to **$0.33**, Business $9.00 to **$0.27**.
+- **Rename:** `keyword` becomes `queries` (a list), `country_code` becomes `region` and `limit` becomes `maxResultsPerQuery`.
+- **Included in the price:** Filters for units sold, price, rating and reviews, and product page details.
+- **Know before you switch:** Keywords work in the US, Singapore, the Philippines, Thailand, Vietnam and Malaysia. Creator commission is not available.
+- **Ask your assistant:** "Find 50 phone cases on US TikTok Shop with at least 1,000 sold, sorted by units sold. Cap the run at $0.10."
+- **Header row for Make:** `productId, name, price, sold, estimatedGmv, rating, reviewCount, shopName, query, rank, productUrl`
+- **Files:** [n8n](n8n/tiktok-shop-search.json), [Make](make/tiktok-shop-search.json), [MCP](mcp/tiktok-shop-search.json). [Switch guide](https://preternix.com/price-cuts/)
+
+### TikTok followers: 8x cheaper than Clockworks TikTok Followers Scraper
+
+```diff
+- clockworks/tiktok-followers-scraper
++ deepmine/tiktok-followers-scraper
+```
+
+- **Permanent Actor ID:** `EvisGoy10ABrws4tJ`
+- **Price per 1,000:** Free $1.00 to **$0.12**, Starter $1.00 to **$0.12**, Scale $1.00 to **$0.105**, Business $1.00 to **$0.09**.
+- **Your input stays:** `profiles`, `maxFollowersPerProfile` and `maxFollowingPerProfile` are read as they are. Harshmaur TikTok Scraper uses the same three names, so this file works for its followers job too.
+- **Included in the price:** The email written in the bio, and the place of each account in the list.
+- **Know before you switch:** TikTok shows about the newest 10,000 followers of a profile.
+- **Ask your assistant:** "Get the newest 50 followers of zachking on TikTok with bio, follower count and email. Cap the run at $0.10."
+- **Header row for Make:** `username, name, followers, following, likes, videos, verified, email, bio, profileUrl, sourceUsername, rank`
+- **Files:** [n8n](n8n/tiktok-followers.json), [Make](make/tiktok-followers.json), [MCP](mcp/tiktok-followers.json). [Switch guide](https://preternix.com/alternatives/harshmaur/)
+
+### LinkedIn jobs at companies you name: 2x cheaper than Valig LinkedIn Jobs Scraper
+
+```diff
+- valig/linkedin-jobs-scraper
++ deepmine/linkedin-company-jobs-scraper
+```
+
+- **Permanent Actor ID:** `EzsViACv5j7xdAKDv`
+- **Price per 1,000:** Free $0.40 to **$0.16**, Starter $0.36 to **$0.16**, Scale $0.32 to **$0.14**, Business $0.28 to **$0.12**.
+- **Your input stays:** `companyName`, `companyId`, `keywords`, `location`, `datePosted` and `limit` are read as they are.
+- **Included in the price:** Company website, size and headquarters, similar jobs, and a monitor that returns only new openings.
+- **Know before you switch:** It needs at least one company. To search by keyword and place, use `deepmine/linkedin-jobs-search`, which costs less.
+- **Ask your assistant:** "Get 50 open jobs at Stripe with title, location, salary and link. Cap the run at $0.10."
+- **Header row for Make:** `jobId, title, company, location, workplaceType, employmentType, seniority, salary, postedAt, applicantsText, jobUrl, companyWebsite, companySize`
+- **Files:** [n8n](n8n/linkedin-company-jobs.json), [Make](make/linkedin-company-jobs.json), [MCP](mcp/linkedin-company-jobs.json). [Switch guide](https://preternix.com/alternatives/valig/)
+
+### LinkedIn companies: 8x cheaper than HarvestAPI LinkedIn Company
+
+```diff
+- harvestapi/linkedin-company
++ deepmine/linkedin-company-pages
+```
+
+- **Permanent Actor ID:** `we24hTchRb5ymJZZl`
+- **Price per 1,000:** Free $4.00 to **$0.40**, Starter $4.00 to **$0.40**, Scale $3.00 to **$0.34**, Business $2.50 to **$0.29**.
+- **Your input stays:** `companies` and `searches` are read as they are. ScrapeVerse users can paste `urls` unchanged.
+- **Included in the price:** Funding, open jobs, recent posts and the emails on the company website.
+- **Know before you switch:** The page phone number is not available. Funding, open jobs and website contacts are switches in the input.
+- **Ask your assistant:** "Get website, industry, size and headquarters of Stripe and Notion from LinkedIn. Cap the run at $0.10."
+- **Header row for Make:** `name, website, industry, companySize, employeeCount, followerCount, foundedYear, headquarters, tagline, linkedinUrl`
+- **Files:** [n8n](n8n/linkedin-company-pages.json), [Make](make/linkedin-company-pages.json), [MCP](mcp/linkedin-company-pages.json). [Switch guide](https://preternix.com/alternatives/scrapeverse/)
 
 ## Check them yourself
 

@@ -37,7 +37,8 @@ def result_prices(record, now):
 
 
 def main():
-    markets = json.loads((ROOT / "drop-in" / "markets.json").read_text(encoding="utf-8"))["markets"]
+    data = json.loads((ROOT / "drop-in" / "markets.json").read_text(encoding="utf-8"))
+    markets = data["markets"] + data["more"]
     now = datetime.now(timezone.utc).isoformat()
     wrong, notes = [], []
     for market in markets:

@@ -2,7 +2,7 @@
 
 Give Claude, Cursor or an OpenAI agent live public data from Google Maps, TikTok, Instagram, YouTube, LinkedIn jobs, Facebook, Meta ads, Reddit and Amazon. **One MCP address, ten Actors, 4x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies for the sites.**
 
-Prices below are list prices per 1,000 results as of December 22, 2026. Your Apify plan sets your tier. Check each Actor's Pricing tab for current rates. YouTube comments are 15x to 20x cheaper than `streamers/youtube-comments-scraper`; the [drop-in table](../drop-in/README.md#pick-your-job) lists the other nine side by side.
+Prices below are list prices per 1,000 results as of December 24, 2026. Your Apify plan sets your tier. Check each Actor's Pricing tab for current rates. YouTube comments are 15x to 20x cheaper than `streamers/youtube-comments-scraper`; the [drop-in table](../drop-in/README.md#pick-your-job) lists the other nine side by side.
 
 | Platform | Actor | Best for | Free / Business per 1,000 |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Prices below are list prices per 1,000 results as of December 22, 2026. Your Api
 | Instagram | [deepmine/instagram-scraper](https://apify.com/deepmine/instagram-scraper) | Posts, reels and comments from profiles, hashtags and links | $0.08 / $0.08 results |
 | YouTube | [deepmine/youtube-scraper](https://apify.com/deepmine/youtube-scraper) | Channels, searches, playlists, subtitles | $0.25 / $0.19 videos |
 | YouTube comments | [deepmine/youtube-comments-scraper](https://apify.com/deepmine/youtube-comments-scraper) | Comments with reply threads and ISO dates (estimated from the age YouTube shows) | $0.10 / $0.06 comments |
-| Facebook | [deepmine/facebook-posts-scraper](https://apify.com/deepmine/facebook-posts-scraper) | Page and profile posts, keyword search, free transcripts | $0.69 / $0.49 posts |
+| Facebook | [deepmine/facebook-posts-scraper](https://apify.com/deepmine/facebook-posts-scraper) | Page and profile posts, keyword search, free transcripts | $0.45 / $0.34 posts |
 | Reddit | [deepmine/reddit-scraper](https://apify.com/deepmine/reddit-scraper) | Search, subreddits, users, comments, sentiment labels | $0.07 / $0.05 results |
 | LinkedIn jobs | [deepmine/linkedin-jobs-search](https://apify.com/deepmine/linkedin-jobs-search) | Jobs by keyword, place and date, with pay and company details | $0.055 / $0.049 jobs |
 | Meta ads | [deepmine/meta-ad-library](https://apify.com/deepmine/meta-ad-library) | Ads by keyword or advertiser, with copy, landing page and days running | $0.13 / $0.10 ads |

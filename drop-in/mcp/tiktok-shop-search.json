@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-tiktok-shop-search": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/tiktok-shop-search-pro"
+    }
+  }
+}

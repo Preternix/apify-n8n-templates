@@ -1,0 +1,403 @@
+{
+  "name": "LinkedIn data to CSV (drop-in for valig/linkedin-jobs-scraper)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a6398658-263b-516a-a66b-f8d9eb49746e",
+      "name": "Run Manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 7 * * 1"
+            }
+          ]
+        }
+      },
+      "id": "0cea5ee5-22cd-562f-a481-0da6eebdadf5",
+      "name": "Every Monday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Paste the input you already use for valig/linkedin-jobs-scraper here. The names below work on both Actors.\nreturn [{\n  json: {\n    // The most one run can cost, in USD.\n    maxChargeUsd: 0.10,\n    // Rows to read from the finished run.\n    maxRows: 1000,\n    // Columns in the CSV, in this order. Use [] to keep every column.\n    columns: ['jobId', 'title', 'company', 'location', 'workplaceType', 'employmentType', 'seniority', 'salary', 'postedAt', 'applicantsText', 'jobUrl', 'companyWebsite', 'companySize'],\n    input: {\n      \"companyName\": [\n        \"Stripe\"\n      ],\n      \"limit\": 50\n    },\n  },\n}];\n"
+      },
+      "id": "e048939a-b140-5ba5-8279-cfbb8ab3ce55",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/acts/EzsViACv5j7xdAKDv/runs?timeout=1800&memory=512&maxTotalChargeUsd={{ $json.maxChargeUsd }}",
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.input) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "bfa4c999-18a4-5220-ba75-68d861d97ada",
+      "name": "Start Actor Run",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/actor-runs/{{ $json.data.id }}?waitForFinish=60",
+        "options": {
+          "timeout": 75000
+        }
+      },
+      "id": "2c5634f0-625a-501e-9fbc-b0beb6e88362",
+      "name": "Get Run Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "0b24a211-89c9-5173-ba7d-9d6c7628c0f5",
+              "leftValue": "={{ ['READY', 'RUNNING', 'TIMING-OUT', 'ABORTING'].includes($json.data.status) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2228c447-3592-52d4-b6d9-45fceb483b57",
+      "name": "Run Still Active?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 5,
+        "unit": "seconds"
+      },
+      "id": "f2c45429-711d-5323-8d02-617a12c869db",
+      "name": "Wait 5 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -100
+      ],
+      "webhookId": "3d31aa53-efb2-5b7e-9594-43bee948b7d4"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Continue only when the Apify run finished with a dataset.\n// TIMED-OUT keeps the rows saved before the time limit, so they are still read.\nconst run = $input.first().json.data;\nif (!run || !run.id) throw new Error('Apify did not return run details.');\nif (!['SUCCEEDED', 'TIMED-OUT'].includes(run.status) || !run.defaultDatasetId) {\n  throw new Error(`Apify run ${run.id} ended with ${run.status}. Log: https://console.apify.com/view/runs/${run.id}`);\n}\nreturn [{ json: { runId: run.id, status: run.status, datasetId: run.defaultDatasetId } }];\n"
+      },
+      "id": "245983d9-6193-5280-a4f0-71772a5b5e6b",
+      "name": "Check Run Finished",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "url": "=https://api.apify.com/v2/datasets/{{ $json.datasetId }}/items?clean=true&format=json&limit={{ $('Settings').first().json.maxRows }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "79249c5d-0f28-555f-8e06-264001666c46",
+      "name": "Read Dataset",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Keep the chosen columns. Lists and objects become text so every value fits in one CSV cell.\nconst { columns } = $('Settings').first().json;\nconst cell = (v) => (v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : v);\nconst out = [];\nfor (const item of $input.all()) {\n  const rows = item.json.body;\n  if (!Array.isArray(rows)) throw new Error('Expected an array of dataset rows from Apify.');\n  for (const row of rows) {\n    if (row.noResults === true) continue;\n    const names = columns.length ? columns : Object.keys(row);\n    out.push({ json: Object.fromEntries(names.map((name) => [name, cell(row[name])])) });\n  }\n}\nif (!out.length) throw new Error('The run finished without rows. Check the input in Settings.');\nreturn out;\n"
+      },
+      "id": "6af3c052-f5db-5549-8ba8-44b7267ad793",
+      "name": "Pick Columns",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "csv",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "linkedin-company-jobs.csv"
+        }
+      },
+      "id": "c1267579-5472-596e-a47a-289862752ee3",
+      "name": "Save as CSV",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## LinkedIn data to CSV, 2x cheaper than valig/linkedin-jobs-scraper\n\nRuns [LinkedIn Company Jobs Scraper](https://apify.com/deepmine/linkedin-company-jobs-scraper) on Apify and gives you a CSV file. It reads the same input as [valig/linkedin-jobs-scraper](https://apify.com/valig/linkedin-jobs-scraper).\n\n**Price per 1,000 jobs:** $0.16 on Starter (was $0.36), $0.12 on Business (was $0.28). $0 start fee. No login or cookies. List prices, checked December 24, 2026.\n\n### Already calling valig/linkedin-jobs-scraper from n8n?\nChange one part of the URL: `valig~linkedin-jobs-scraper` to `deepmine~linkedin-company-jobs-scraper`. Your input stays.\n\n### How it works\n1. **Settings** holds your input, the spend cap and the columns.\n2. The workflow starts the run, waits for it and reads the rows.\n3. **Save as CSV** gives you `linkedin-company-jobs.csv` to download or pass on.\n\n### Setup\n1. Create an **HTTP Bearer Auth** credential with your Apify API token (Apify Console, Settings, API and Integrations).\n2. Select it on **Start Actor Run**, **Get Run Status** and **Read Dataset**.\n3. Click **Execute workflow**. Activate it to run every Monday.",
+        "height": 800,
+        "width": 520,
+        "color": 1
+      },
+      "id": "fab9836e-85f9-5455-b3ce-fa915bd5ae23",
+      "name": "Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Start the run\nYour input and the spend cap are in Settings.",
+        "height": 460,
+        "width": 640,
+        "color": 7
+      },
+      "id": "aa3089c8-1ccc-56f6-bcf3-de8b9c1fc237",
+      "name": "Note: Start the run",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. Wait for the run\nA failed run stops here with a link to its log.",
+        "height": 620,
+        "width": 640,
+        "color": 7
+      },
+      "id": "97c8646f-64f7-5f31-95bb-1b048ecca34f",
+      "name": "Note: Wait for the run",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        620,
+        -260
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 3. Read the rows\nAdd Google Sheets, Slack or a CRM node after Pick Columns to send rows on.",
+        "height": 320,
+        "width": 660,
+        "color": 7
+      },
+      "id": "394a3ef4-1a08-55b1-acaa-ce5d3d277ed3",
+      "name": "Note: Read the rows",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        40
+      ]
+    }
+  ],
+  "connections": {
+    "Run Manually": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every Monday": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Start Actor Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Actor Run": {
+      "main": [
+        [
+          {
+            "node": "Get Run Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Run Status": {
+      "main": [
+        [
+          {
+            "node": "Run Still Active?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 5 Seconds": {
+      "main": [
+        [
+          {
+            "node": "Get Run Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Run Finished": {
+      "main": [
+        [
+          {
+            "node": "Read Dataset",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Dataset": {
+      "main": [
+        [
+          {
+            "node": "Pick Columns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Columns": {
+      "main": [
+        [
+          {
+            "node": "Save as CSV",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Still Active?": {
+      "main": [
+        [
+          {
+            "node": "Wait 5 Seconds",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Run Finished",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "executionTimeout": 2400
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

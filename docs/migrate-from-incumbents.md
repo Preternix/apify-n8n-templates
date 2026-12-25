@@ -4,7 +4,7 @@
 
 Move a TikTok, Google Maps, Facebook, YouTube or Instagram pipeline to a lower bill by changing one Actor ID. Your saved input JSON keeps working, because each Actor below reads the input names of the scraper you use today.
 
-All prices are Apify Store list prices per 1,000 results as of December 22, 2026. Your Apify plan sets the tier (Free, Starter, Scale, Business). Check each Pricing tab before you switch.
+All prices are Apify Store list prices per 1,000 results as of December 24, 2026. Your Apify plan sets the tier (Free, Starter, Scale, Business). Check each Pricing tab before you switch.
 
 ## Monthly bill at 1,000,000 results
 
@@ -12,13 +12,13 @@ All prices are Apify Store list prices per 1,000 results as of December 22, 2026
 |---|---|---:|---:|---:|---:|
 | clockworks/tiktok-scraper | deepmine/tiktok-scraper | $1,700 | **$150** | $3,000 | **$170** |
 | compass/crawler-google-places, with place details and website contacts | deepmine/google-maps-scraper | $3,600 | **$50** | $7,000 | **$70** |
-| apify/facebook-posts-scraper | deepmine/facebook-posts-scraper | $2,000 | **$490** | $4,000 | **$690** |
+| apify/facebook-posts-scraper | deepmine/facebook-posts-scraper | $2,000 | **$340** | $4,000 | **$450** |
 | streamers/youtube-scraper | deepmine/youtube-scraper | $2,400 | **$190** | $3,000 | **$250** |
 | apify/instagram-scraper | deepmine/instagram-scraper | $1,500 | **$80** | $2,300 | **$80** |
 
 How the "today" column is built: the primary result price times 1,000. The Google Maps row adds the place details and contacts add-ons that the switch includes for free. Optional add-ons you may also pay today are listed under each section and make the gap larger. Start fees are left out of every row.
 
-**A five-platform stack at 1M results each on Business:** $11,200 per month today, $960 per month after the switch.
+**A five-platform stack at 1M results each on Business:** $11,200 per month today, $810 per month after the switch.
 
 ## The change
 
@@ -149,7 +149,7 @@ The reviews are embedded in each place row (`maxReviews`), so they add no event.
 |---|---:|---:|---:|---:|
 | apify/facebook-posts-scraper post price | $5,000 | $4,000 | $2,500 | $2,000 |
 | plus date filter add-on | +$2,000 | +$1,000 | +$800 | +$600 |
-| deepmine/facebook-posts-scraper, date filter included | **$690** | **$690** | **$590** | **$490** |
+| deepmine/facebook-posts-scraper, date filter included | **$450** | **$450** | **$400** | **$340** |
 
 Video transcripts (`captionText`) cost nothing extra. Comments are optional at $0.15 per 1,000 on Free and $0.12 on Business (`includeComments`).
 

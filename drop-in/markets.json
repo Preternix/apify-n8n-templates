@@ -1,6 +1,6 @@
 {
   "about": "One row per job. Everything else in this folder is built from this file by scripts/build_drop_in.py. Prices: USD per 1,000 results, [Actor you use today, drop-in Actor], per Apify plan.",
-  "pricesChecked": "December 22, 2026",
+  "pricesChecked": "December 24, 2026",
   "capUsd": 0.1,
   "markets": [
     {
@@ -293,19 +293,19 @@
       "prices": {
         "Free": [
           5.0,
-          0.69
+          0.45
         ],
         "Starter": [
           4.0,
-          0.69
+          0.45
         ],
         "Scale": [
           2.5,
-          0.59
+          0.4
         ],
         "Business": [
           2.0,
-          0.49
+          0.34
         ]
       },
       "input": {
@@ -500,6 +500,287 @@
       "watch": "Full review lists are not included, and detailed runs took longer in our only test.",
       "ask": "Find 50 wireless earbuds on amazon.com with price, rating, review count and seller. Cap the run at $0.10.",
       "guide": "https://preternix.com/switch/amazon/"
+    }
+  ],
+  "more": [
+    {
+      "slug": "tiktok-shop-best-sellers",
+      "label": "TikTok Shop best sellers",
+      "market": "TikTok Shop",
+      "unit": "products",
+      "actor": "deepmine/tiktok-shop-winning-products",
+      "actorId": "J3GwWpk0ACinieeCS",
+      "title": "TikTok Shop Top Products",
+      "replaces": "lergassy/tiktok-shop-top-products-scraper",
+      "replacesName": "Lergassy TikTok Shop Top Products Scraper",
+      "prices": {
+        "Free": [
+          3.0,
+          0.99
+        ],
+        "Starter": [
+          3.0,
+          0.99
+        ],
+        "Scale": [
+          3.0,
+          0.85
+        ],
+        "Business": [
+          3.0,
+          0.69
+        ]
+      },
+      "input": {
+        "keywords": [
+          "lip gloss"
+        ],
+        "maxResults": 50
+      },
+      "key": "productUrl",
+      "columns": [
+        "rank",
+        "score",
+        "name",
+        "price",
+        "sold",
+        "rating",
+        "reviewCount",
+        "estimatedGmv",
+        "shopName",
+        "sourceKeyword",
+        "productUrl"
+      ],
+      "sameInput": false,
+      "kept": "`keywords` keeps its name. `maxResultsPerSource` becomes `maxResults`, which counts for the whole list.",
+      "included": "The 0 to 100 score with its parts, estimated GMV, shop and a list of sellers.",
+      "watch": "Units sold are lifetime totals in the US store. For 7 and 28 day sales, use `deepmine/tiktok-shop-scraper`, which reads the whole Lergassy input.",
+      "ask": "Find the 50 best-selling lip glosses on TikTok Shop with price, units sold and rating. Cap the run at $0.10.",
+      "guide": "https://preternix.com/alternatives/lergassy/"
+    },
+    {
+      "slug": "tiktok-shop-search",
+      "label": "TikTok Shop products by keyword",
+      "market": "TikTok Shop",
+      "unit": "products",
+      "actor": "deepmine/tiktok-shop-search-pro",
+      "actorId": "Hr1hjEAGdYMr1RbUj",
+      "title": "TikTok Shop Search",
+      "replaces": "pratikdani/tiktok-shop-search-scraper",
+      "replacesName": "Pratik Dani TikTok Shop Search Scraper",
+      "prices": {
+        "Free": [
+          15.0,
+          0.39
+        ],
+        "Starter": [
+          12.0,
+          0.39
+        ],
+        "Scale": [
+          10.0,
+          0.33
+        ],
+        "Business": [
+          9.0,
+          0.27
+        ]
+      },
+      "input": {
+        "queries": [
+          "phone case"
+        ],
+        "maxResultsPerQuery": 50,
+        "includeRawProduct": false
+      },
+      "key": "productId",
+      "columns": [
+        "productId",
+        "name",
+        "price",
+        "sold",
+        "estimatedGmv",
+        "rating",
+        "reviewCount",
+        "shopName",
+        "query",
+        "rank",
+        "productUrl"
+      ],
+      "sameInput": false,
+      "kept": "`keyword` becomes `queries` (a list), `country_code` becomes `region` and `limit` becomes `maxResultsPerQuery`.",
+      "included": "Filters for units sold, price, rating and reviews, and product page details.",
+      "watch": "Keywords work in the US, Singapore, the Philippines, Thailand, Vietnam and Malaysia. Creator commission is not available.",
+      "ask": "Find 50 phone cases on US TikTok Shop with at least 1,000 sold, sorted by units sold. Cap the run at $0.10.",
+      "guide": "https://preternix.com/price-cuts/"
+    },
+    {
+      "slug": "tiktok-followers",
+      "label": "TikTok followers",
+      "market": "TikTok",
+      "unit": "accounts",
+      "actor": "deepmine/tiktok-followers-scraper",
+      "actorId": "EvisGoy10ABrws4tJ",
+      "title": "TikTok Followers Scraper",
+      "replaces": "clockworks/tiktok-followers-scraper",
+      "replacesName": "Clockworks TikTok Followers Scraper",
+      "prices": {
+        "Free": [
+          1.0,
+          0.12
+        ],
+        "Starter": [
+          1.0,
+          0.12
+        ],
+        "Scale": [
+          1.0,
+          0.105
+        ],
+        "Business": [
+          1.0,
+          0.09
+        ]
+      },
+      "input": {
+        "profiles": [
+          "zachking"
+        ],
+        "maxFollowersPerProfile": 50,
+        "maxFollowingPerProfile": 0
+      },
+      "key": "username",
+      "columns": [
+        "username",
+        "name",
+        "followers",
+        "following",
+        "likes",
+        "videos",
+        "verified",
+        "email",
+        "bio",
+        "profileUrl",
+        "sourceUsername",
+        "rank"
+      ],
+      "sameInput": true,
+      "kept": "`profiles`, `maxFollowersPerProfile` and `maxFollowingPerProfile` are read as they are. Harshmaur TikTok Scraper uses the same three names, so this file works for its followers job too.",
+      "included": "The email written in the bio, and the place of each account in the list.",
+      "watch": "TikTok shows about the newest 10,000 followers of a profile.",
+      "ask": "Get the newest 50 followers of zachking on TikTok with bio, follower count and email. Cap the run at $0.10.",
+      "guide": "https://preternix.com/alternatives/harshmaur/"
+    },
+    {
+      "slug": "linkedin-company-jobs",
+      "label": "LinkedIn jobs at companies you name",
+      "market": "LinkedIn",
+      "unit": "jobs",
+      "actor": "deepmine/linkedin-company-jobs-scraper",
+      "actorId": "EzsViACv5j7xdAKDv",
+      "title": "LinkedIn Company Jobs Scraper",
+      "replaces": "valig/linkedin-jobs-scraper",
+      "replacesName": "Valig LinkedIn Jobs Scraper",
+      "prices": {
+        "Free": [
+          0.4,
+          0.16
+        ],
+        "Starter": [
+          0.36,
+          0.16
+        ],
+        "Scale": [
+          0.32,
+          0.14
+        ],
+        "Business": [
+          0.28,
+          0.12
+        ]
+      },
+      "input": {
+        "companyName": [
+          "Stripe"
+        ],
+        "limit": 50
+      },
+      "key": "jobId",
+      "columns": [
+        "jobId",
+        "title",
+        "company",
+        "location",
+        "workplaceType",
+        "employmentType",
+        "seniority",
+        "salary",
+        "postedAt",
+        "applicantsText",
+        "jobUrl",
+        "companyWebsite",
+        "companySize"
+      ],
+      "sameInput": true,
+      "kept": "`companyName`, `companyId`, `keywords`, `location`, `datePosted` and `limit` are read as they are.",
+      "included": "Company website, size and headquarters, similar jobs, and a monitor that returns only new openings.",
+      "watch": "It needs at least one company. To search by keyword and place, use `deepmine/linkedin-jobs-search`, which costs less.",
+      "ask": "Get 50 open jobs at Stripe with title, location, salary and link. Cap the run at $0.10.",
+      "guide": "https://preternix.com/alternatives/valig/"
+    },
+    {
+      "slug": "linkedin-company-pages",
+      "label": "LinkedIn companies",
+      "market": "LinkedIn",
+      "unit": "companies",
+      "actor": "deepmine/linkedin-company-pages",
+      "actorId": "we24hTchRb5ymJZZl",
+      "title": "LinkedIn Company Pages Scraper",
+      "replaces": "harvestapi/linkedin-company",
+      "replacesName": "HarvestAPI LinkedIn Company",
+      "prices": {
+        "Free": [
+          4.0,
+          0.4
+        ],
+        "Starter": [
+          4.0,
+          0.4
+        ],
+        "Scale": [
+          3.0,
+          0.34
+        ],
+        "Business": [
+          2.5,
+          0.29
+        ]
+      },
+      "input": {
+        "companies": [
+          "https://www.linkedin.com/company/stripe",
+          "https://www.linkedin.com/company/notionhq"
+        ]
+      },
+      "key": "linkedinUrl",
+      "columns": [
+        "name",
+        "website",
+        "industry",
+        "companySize",
+        "employeeCount",
+        "followerCount",
+        "foundedYear",
+        "headquarters",
+        "tagline",
+        "linkedinUrl"
+      ],
+      "sameInput": true,
+      "kept": "`companies` and `searches` are read as they are. ScrapeVerse users can paste `urls` unchanged.",
+      "included": "Funding, open jobs, recent posts and the emails on the company website.",
+      "watch": "The page phone number is not available. Funding, open jobs and website contacts are switches in the input.",
+      "ask": "Get website, industry, size and headquarters of Stripe and Notion from LinkedIn. Cap the run at $0.10.",
+      "guide": "https://preternix.com/alternatives/scrapeverse/"
     }
   ]
 }

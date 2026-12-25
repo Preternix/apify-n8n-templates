@@ -12,6 +12,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DROP = ROOT / "drop-in"
 DATA = json.loads((DROP / "markets.json").read_text(encoding="utf-8"))
 MARKETS = DATA["markets"]
+MORE = DATA["more"]
+JOBS = MARKETS + MORE
 PLANS = ["Free", "Starter", "Scale", "Business"]
 # n8n core nodes these files may use, with the versions they were run on.
 N8N_NODES = {
@@ -36,8 +38,8 @@ class DataTests(unittest.TestCase):
                                      "Reddit", "Amazon"})
 
     def test_actor_ids_and_prices(self):
-        self.assertEqual(len({m["actorId"] for m in MARKETS}), len(MARKETS))
-        for m in MARKETS:
+        self.assertEqual(len({m["actorId"] for m in JOBS}), len(JOBS))
+        for m in JOBS:
             with self.subTest(market=m["slug"]):
                 self.assertRegex(m["actorId"], r"^[A-Za-z0-9]{17}$")
                 self.assertRegex(m["actor"], r"^deepmine/[a-z0-9-]+$")
@@ -56,7 +58,7 @@ class DataTests(unittest.TestCase):
 
 class N8nTests(unittest.TestCase):
     def test_structure(self):
-        for m in MARKETS:
+        for m in JOBS:
             with self.subTest(market=m["slug"]):
                 flow = load("n8n", m)
                 self.assertIs(flow["active"], False)
@@ -85,7 +87,7 @@ class N8nTests(unittest.TestCase):
                 self.assertEqual(steps - seen, {"Every Monday"})
 
     def test_run_is_capped_and_uses_the_permanent_id(self):
-        for m in MARKETS:
+        for m in JOBS:
             with self.subTest(market=m["slug"]):
                 nodes = {n["name"]: n["parameters"] for n in load("n8n", m)["nodes"]}
                 url = nodes["Start Actor Run"]["url"].lstrip("=")
@@ -101,7 +103,7 @@ class N8nTests(unittest.TestCase):
                     self.assertEqual(nodes[name]["genericAuthType"], "httpBearerAuth")
 
     def test_overview_note(self):
-        for m in MARKETS:
+        for m in JOBS:
             with self.subTest(market=m["slug"]):
                 note = next(n["parameters"]["content"] for n in load("n8n", m)["nodes"] if n["name"] == "Overview")
                 self.assertIn(f"{int(smallest_gap(m))}x cheaper than {m['replaces']}", note)
@@ -115,7 +117,7 @@ class N8nTests(unittest.TestCase):
 
 class MakeTests(unittest.TestCase):
     def test_structure(self):
-        for m in MARKETS:
+        for m in JOBS:
             with self.subTest(market=m["slug"]):
                 bp = load("make", m)
                 flow = bp["flow"]
@@ -127,7 +129,7 @@ class MakeTests(unittest.TestCase):
                     self.assertIn(int(ref), (1, 2, 3))
 
     def test_call_and_columns(self):
-        for m in MARKETS:
+        for m in JOBS:
             with self.subTest(market=m["slug"]):
                 call, feeder, sheet = load("make", m)["flow"]
                 url = urlparse(call["mapper"]["url"])
@@ -150,7 +152,7 @@ class McpTests(unittest.TestCase):
         return parse_qs(parsed.query)["tools"][0].split(",")
 
     def test_one_file_per_job(self):
-        for m in MARKETS:
+        for m in JOBS:
             with self.subTest(market=m["slug"]):
                 (name, server), = load("mcp", m)["mcpServers"].items()
                 self.assertRegex(name, r"^[a-z0-9-]+$")
@@ -167,6 +169,17 @@ class McpTests(unittest.TestCase):
 
 
 class TextTests(unittest.TestCase):
+    def test_renamed_fields_are_named(self):
+        for m in MORE:
+            with self.subTest(market=m["slug"]):
+                note = next(n["parameters"]["content"] for n in load("n8n", m)["nodes"] if n["name"] == "Overview")
+                self.assertEqual("It reads the same input as" in note, m["sameInput"])
+                self.assertEqual("becomes `" in note, not m["sameInput"])
+                guide = (DROP / "README.md").read_text(encoding="utf-8")
+                row = next(line for line in guide.splitlines() if line.startswith(f"| {m['label']} | `{m['replaces']}`"))
+                amounts = [Decimal(x) for x in re.findall(r"\$(\d+\.\d+)", row)]
+                self.assertEqual(amounts, [Decimal(str(v)) for plan in ("Starter", "Business") for v in m["prices"][plan]])
+
     def test_readmes_quote_the_data(self):
         for name in ("README.md", "drop-in/README.md"):
             text = (ROOT / name).read_text(encoding="utf-8")

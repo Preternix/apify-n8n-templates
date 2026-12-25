@@ -12,10 +12,10 @@ import { promisify } from 'node:util';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'drop-in');
 const transcripts = join(root, '..', 'transcripts');
-const { markets: dropIns, capUsd } = JSON.parse(await readFile(join(root, 'markets.json'), 'utf8'));
+const { markets: main, more, capUsd } = JSON.parse(await readFile(join(root, 'markets.json'), 'utf8'));
 const { jobs, capUsd: transcriptCapUsd } = JSON.parse(await readFile(join(transcripts, 'jobs.json'), 'utf8'));
 const markets = [
-  ...dropIns.map((m) => ({ ...m, capUsd, file: join(root, 'n8n', `${m.slug}.json`) })),
+  ...[...main, ...more].map((m) => ({ ...m, capUsd, file: join(root, 'n8n', `${m.slug}.json`) })),
   ...jobs.map((j) => ({ ...j, capUsd: transcriptCapUsd, transcripts: true, file: join(transcripts, 'n8n', `${j.slug}.json`), slug: `transcripts-${j.slug}`, saved: `${j.slug}-transcripts.jsonl` })),
 ];
 // Two made-up rows per transcript job: one with a transcript and one without.

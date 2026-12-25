@@ -31,6 +31,15 @@ def ratios(market):
     return [int(old / new * 10 + 1e-9) / 10 for old, new in (market["prices"][p] for p in PLANS)]
 
 
+def label(market):
+    return market.get("label") or f"{market['market']} {market['unit']}"
+
+
+def same(market):
+    """True when one input runs on both Actors. The other jobs say which fields to rename."""
+    return market.get("sameInput", True)
+
+
 def times(value):
     return f"{int(value)}x"
 
@@ -58,7 +67,7 @@ def js(value, depth=0):
     return json.dumps(value, indent=2, ensure_ascii=False).replace("\n", "\n" + "  " * depth)
 
 
-SETTINGS = """// Paste the input you already use for {replaces} here. The names below work on both Actors.
+SETTINGS = """// {hint}
 return [{{
   json: {{
     // The most one run can cost, in USD.
@@ -101,16 +110,19 @@ return out;
 
 
 def overview(m):
+    link = f"[{m['replaces']}](https://apify.com/{m['replaces']})"
+    reads = f"It reads the same input as {link}." if same(m) else f"It does the job of {link} with its own field names."
+    stays = "Your input stays." if same(m) else m["kept"]
     old, new = m["prices"]["Starter"]
     old_b, new_b = m["prices"]["Business"]
     return f"""## {m['market']} data to CSV, {cheaper(m)} cheaper than {m['replaces']}
 
-Runs [{m['title']}](https://apify.com/{m['actor']}) on Apify and gives you a CSV file. It reads the same input as [{m['replaces']}](https://apify.com/{m['replaces']}).
+Runs [{m['title']}](https://apify.com/{m['actor']}) on Apify and gives you a CSV file. {reads}
 
 **Price per 1,000 {m['unit']}:** {money(new)} on Starter (was {money(old)}), {money(new_b)} on Business (was {money(old_b)}). $0 start fee. No login or cookies. List prices, checked {CHECKED}.
 
 ### Already calling {m['replaces']} from n8n?
-Change one part of the URL: `{m['replaces'].replace('/', '~')}` to `{m['actor'].replace('/', '~')}`. Your input stays.
+Change one part of the URL: `{m['replaces'].replace('/', '~')}` to `{m['actor'].replace('/', '~')}`. {stays}
 
 ### How it works
 1. **Settings** holds your input, the spend cap and the columns.
@@ -140,8 +152,12 @@ def n8n(m, custom=None):
     def note(name, position, content, width, height, color=7):
         return node(name, "stickyNote", 1, position, {"content": content, "height": height, "width": width, "color": color})
 
-    settings = custom.get("settings") or SETTINGS.format(replaces=m["replaces"], cap=CAP, columns=json.dumps(m["columns"], ensure_ascii=False).replace('"', "'"),
-                               input=js(m["input"], 2))
+    settings = custom.get("settings")
+    if not settings:
+        hint = (f"Paste the input you already use for {m['replaces']} here. The names below work on both Actors." if same(m)
+                else f"These are the field names of {m['actor']}. Coming from {m['replaces']}? The note on the left says what to rename.")
+        settings = SETTINGS.format(hint=hint, cap=CAP, columns=json.dumps(m["columns"], ensure_ascii=False).replace('"', "'"),
+                                   input=js(m["input"], 2))
     active = {
         "conditions": {
             "options": {"caseSensitive": True, "leftValue": "", "typeValidation": "strict", "version": 2},
@@ -250,7 +266,13 @@ def bridge(name, markets):
     return {"mcpServers": {name: {"command": "npx", "args": ["-y", "mcp-remote", mcp_url(markets)]}}}
 
 
-def guide(markets):
+def job_rows(markets):
+    return [f"| {label(m)} | `{m['replaces']}` | [`{m['actor']}`](https://apify.com/{m['actor']}) | {pair(m, 'Starter')} | "
+            f"{pair(m, 'Business')} | **{cheaper(m)}** | [n8n](n8n/{m['slug']}.json), [Make](make/{m['slug']}.json), [MCP](mcp/{m['slug']}.json) |"
+            for m in markets]
+
+
+def guide(markets, more):
     low = times(min(min(ratios(m)) for m in markets))
     high = times(max(min(ratios(m)) for m in markets))
     lines = [
@@ -261,12 +283,10 @@ def guide(markets):
         "## Pick your job", "",
         f"USD per 1,000 results, Apify Store list prices checked {CHECKED}. \"Cheaper\" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down.", "",
         "| Job | You use today | Change to | Starter | Business | Cheaper | Files |", "|---|---|---|---:|---:|---:|---|"]
-    for m in markets:
-        s = m["slug"]
-        lines.append(
-            f"| {m['market']} {m['unit']} | `{m['replaces']}` | [`{m['actor']}`](https://apify.com/{m['actor']}) | {pair(m, 'Starter')} | "
-            f"{pair(m, 'Business')} | **{cheaper(m)}** | [n8n](n8n/{s}.json), [Make](make/{s}.json), [MCP](mcp/{s}.json) |")
-    lines += [
+    lines += job_rows(markets) + [
+        "", "### Five more jobs, new prices since December 24, 2026", "",
+        "Here the Actor on the left is one people switch from, not always the most used one. Two of these jobs need a field renamed, see below.", "",
+        "| Job | You use today | Change to | Starter | Business | Cheaper | Files |", "|---|---|---|---:|---:|---:|---|"] + job_rows(more) + [
         "", "Start fees and optional charges of the other Actors are left out, so their real bill can be higher. Some smaller Actors on Apify Store list lower prices for a single job.", "",
         "## n8n: import and run, no other account needed", "",
         "1. In n8n, open **Workflows**, choose **Import from File** and pick a file from [`n8n/`](n8n/). You can also open the file, copy all of it and paste it on the canvas.",
@@ -284,16 +304,16 @@ def guide(markets):
         "| Claude Code | `.mcp.json` in your project, then `/mcp` | Any file from [`mcp/`](mcp/) |",
         "| Cursor | `~/.cursor/mcp.json` or `.cursor/mcp.json` | Any file from [`mcp/`](mcp/) |",
         "| Claude Desktop config file | Settings, Developer, Edit Config | [`mcp/claude-desktop.json`](mcp/claude-desktop.json), needs Node.js |", "",
-        f"All {len(markets)} jobs in one address:", "", "```text", mcp_url(markets), "```", "",
+        f"The first {len(markets)} jobs in one address:", "", "```text", mcp_url(markets), "```", "",
         "`call-actor` is the tool that accepts a spend cap, so keep it. For one job, leave out the other Actors: fewer tools leave more room in the context window. Each file in [`mcp/`](mcp/) does that for you.", "",
         "## The jobs", ""]
-    for m in markets:
+    for m in markets + more:
         lines += [
-            f"### {m['market']} {m['unit']}: {cheaper(m)} cheaper than {m['replacesName']}", "",
+            f"### {label(m)}: {cheaper(m)} cheaper than {m['replacesName']}", "",
             "```diff", f"- {m['replaces']}", f"+ {m['actor']}", "```", "",
             f"- **Permanent Actor ID:** `{m['actorId']}`",
             "- **Price per 1,000:** " + ", ".join(f"{p} {pair(m, p)}" for p in PLANS) + ".",
-            f"- **Your input stays:** {m['kept']}",
+            f"- **{'Your input stays' if same(m) else 'Rename'}:** {m['kept']}",
             f"- **Included in the price:** {m['included']}",
             f"- **Know before you switch:** {m['watch']}",
             f"- **Ask your assistant:** \"{m['ask']}\"",
@@ -309,10 +329,10 @@ def guide(markets):
 
 
 def build():
-    markets = DATA["markets"]
-    files = {"README.md": guide(markets), "mcp/all-jobs.json": dump(remote("preternix-apify", markets)),
+    markets, more = DATA["markets"], DATA["more"]
+    files = {"README.md": guide(markets, more), "mcp/all-jobs.json": dump(remote("preternix-apify", markets)),
              "mcp/claude-desktop.json": dump(bridge("preternix-apify", markets))}
-    for m in markets:
+    for m in markets + more:
         files[f"n8n/{m['slug']}.json"] = dump(n8n(m))
         files[f"make/{m['slug']}.json"] = dump(make(m))
         files[f"mcp/{m['slug']}.json"] = dump(remote(f"apify-{m['slug']}", [m]))

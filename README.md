@@ -1,6 +1,6 @@
 # Apify templates for n8n, Make, Claude and Cursor
 
-**4x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies.** Change one Actor ID and keep your Apify account, your token and your input.
+**5x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies.** Change one Actor ID and keep your Apify account, your token and your input.
 
 ```diff
 - client.actor("compass/crawler-google-places").call(run_input=run_input)
@@ -14,16 +14,16 @@
 | TikTok videos | `clockworks/tiktok-scraper` | [`deepmine/tiktok-scraper`](https://apify.com/deepmine/tiktok-scraper) | $3.00 to **$0.17** | $1.70 to **$0.15** | **11x** |
 | YouTube videos | `streamers/youtube-scraper` | [`deepmine/youtube-scraper`](https://apify.com/deepmine/youtube-scraper) | $3.00 to **$0.25** | $2.40 to **$0.19** | **11x** |
 | LinkedIn jobs | `curious_coder/linkedin-jobs-scraper` | [`deepmine/linkedin-jobs-search`](https://apify.com/deepmine/linkedin-jobs-search) | $1.00 to **$0.055** | $1.00 to **$0.049** | **18x** |
-| Facebook posts | `apify/facebook-posts-scraper` | [`deepmine/facebook-posts-scraper`](https://apify.com/deepmine/facebook-posts-scraper) | $4.00 to **$0.69** | $2.00 to **$0.49** | **4x** |
+| Facebook posts | `apify/facebook-posts-scraper` | [`deepmine/facebook-posts-scraper`](https://apify.com/deepmine/facebook-posts-scraper) | $4.00 to **$0.45** | $2.00 to **$0.34** | **5x** |
 | Meta Ad Library ads | `apify/facebook-ads-scraper` | [`deepmine/meta-ad-library`](https://apify.com/deepmine/meta-ad-library) | $5.00 to **$0.13** | $3.40 to **$0.10** | **34x** |
 | Reddit posts | `automation-lab/reddit-scraper` | [`deepmine/reddit-scraper`](https://apify.com/deepmine/reddit-scraper) | $1.00 to **$0.07** | $0.60 to **$0.05** | **12x** |
 | Amazon products | `junglee/Amazon-crawler` | [`deepmine/amazon-scraper`](https://apify.com/deepmine/amazon-scraper) | $4.00 to **$0.25** | $3.00 to **$0.19** | **15x** |
 
-USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and optional charges of the other Actors are left out.
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down. Start fees and optional charges of the other Actors are left out.
 
 | What you get | How many | Start here |
 |---|---:|---|
-| **Drop-in starters** for every job above: import, add your Apify token, run | 9 for n8n, 9 for Make, 9 for MCP | [drop-in](drop-in/README.md) |
+| **Drop-in starters** for every job above, and five more with new prices since December 24: import, add your Apify token, run | 14 for n8n, 14 for Make, 14 for MCP | [drop-in](drop-in/README.md) |
 | **Instagram Reel and YouTube transcripts for AI agents**: passages with links, ready for a vector store | 2 for n8n, 2 for Make, 4 for MCP | [transcripts](transcripts/README.md) |
 | **Full n8n workflows** with Google Sheets, Airtable and Slack | 13 | [The thirteen workflows](#the-thirteen-workflows) |
 | **Full Make scenarios** with Sheets, Slack, Airtable, OpenAI and Pinecone | 30 | [Make.com blueprints](#makecom-blueprints) |
@@ -106,13 +106,13 @@ The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/g
 
 ## What you save
 
-List prices per 1,000 results on Apify Store, checked December 22, 2026. Your Apify plan sets the tier.
+List prices per 1,000 results on Apify Store, checked December 24, 2026. Your Apify plan sets the tier.
 
 | Workflow | Actor you use today, Free / Business | Drop-in Actor, Free / Business | Lower by, Free / Business |
 |---|---|---|---:|
 | [TikTok monitor](n8n/tiktok-clockworks-dropin-monitor.json) | clockworks/tiktok-scraper: $3.70 / $1.70, plus $1.30 / $0.60 for each date or popularity filter | [deepmine/tiktok-scraper](https://apify.com/deepmine/tiktok-scraper): **$0.17 / $0.15**, filters included | **21.8x / 11.3x** before filter add-ons |
 | [Google Maps leads](n8n/google-maps-lead-enrichment-crm.json) | compass/crawler-google-places with place details and company contacts: $8.00 / $3.60 | [deepmine/google-maps-scraper](https://apify.com/deepmine/google-maps-scraper): **$0.07 / $0.05**, details and website contacts included | **114x / 72x** |
-| [Facebook posts monitor](n8n/facebook-posts-competitor-monitor.json) | apify/facebook-posts-scraper: $5.00 / $2.00, plus $2.00 / $0.60 for the date filter | [deepmine/facebook-posts-scraper](https://apify.com/deepmine/facebook-posts-scraper): **$0.69 / $0.49**, date filter included | **7.2x / 4.1x** before the date filter |
+| [Facebook posts monitor](n8n/facebook-posts-competitor-monitor.json) | apify/facebook-posts-scraper: $5.00 / $2.00, plus $2.00 / $0.60 for the date filter | [deepmine/facebook-posts-scraper](https://apify.com/deepmine/facebook-posts-scraper): **$0.45 / $0.34**, date filter included | **11.1x / 5.8x** before the date filter |
 | [YouTube comment sentiment](n8n/youtube-comments-brand-sentiment.json) | streamers/youtube-comments-scraper: $2.00 / $0.90 | [deepmine/youtube-comments-scraper](https://apify.com/deepmine/youtube-comments-scraper): **$0.10 / $0.06** | **20x / 15x** |
 | [Reddit brand alerts](n8n/reddit-brand-alert-monitor.json) and [buying-intent leads](make-blueprints/make_reddit_buying_intent_leads_to_slack.json) | trudax/reddit-scraper-lite: $1.80 / $1.00, plus Apify platform usage | [deepmine/reddit-scraper](https://apify.com/deepmine/reddit-scraper): **$0.07 / $0.05**, sentiment and lead-intent labels included | **25.7x / 20x** before usage |
 | [Meta Ads competitor alerts](n8n/meta-ads-competitor-ad-alerts.json) | apify/facebook-ads-scraper: $5.80 / $3.40 | [deepmine/meta-ad-library](https://apify.com/deepmine/meta-ad-library): **$0.13 / $0.10** | **44.6x / 34x** |
@@ -132,7 +132,7 @@ None of the drop-in Actors charge a start fee. Start fees on the other Actors ar
 |---|---:|---:|---:|
 | clockworks/tiktok-scraper to deepmine/tiktok-scraper | $1,700 | **$150** | $18,600 |
 | compass/crawler-google-places (details and contacts) to deepmine/google-maps-scraper | $3,600 | **$50** | $42,600 |
-| apify/facebook-posts-scraper to deepmine/facebook-posts-scraper | $2,000 | **$490** | $18,120 |
+| apify/facebook-posts-scraper to deepmine/facebook-posts-scraper | $2,000 | **$340** | $19,920 |
 | streamers/youtube-comments-scraper to deepmine/youtube-comments-scraper | $900 | **$60** | $10,080 |
 | apify/facebook-ads-scraper to deepmine/meta-ad-library | $3,400 | **$100** | $39,600 |
 | curious_coder/linkedin-jobs-scraper to deepmine/linkedin-jobs-search | $1,000 | **$49** | $11,412 |
@@ -235,7 +235,7 @@ The tests confirm each n8n workflow is valid JSON, imports inactive, holds no to
 
 **Will my downstream steps break?** Usually not. TikTok rows carry the clockworks output keys when your input uses clockworks names (set `outputFormat: "clockworks"` on deepmine/tiktok-search-api). Facebook rows follow the apify/facebook-posts-scraper shape when you set `apifyCompatible: true`. Google Maps rows keep the common Compass column names. Run one small test with the same input and compare the columns you read before you switch production.
 
-**What if prices change?** The numbers here are list prices checked December 22, 2026. Each Actor's Pricing tab on Apify Store has the current rates.
+**What if prices change?** The numbers here are list prices checked December 24, 2026. Each Actor's Pricing tab on Apify Store has the current rates.
 
 **Found a problem?** Open an issue in this repository.
 

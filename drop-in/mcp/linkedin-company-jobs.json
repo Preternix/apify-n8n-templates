@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apify-linkedin-company-jobs": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/linkedin-company-jobs-scraper"
+    }
+  }
+}
