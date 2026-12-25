@@ -2,7 +2,7 @@
 
 Thirty Make.com scenarios that run `deepmine/*` Actors on Apify. They call Apify with Make's standard HTTP module, so you only need your Apify API token, not an Apify app connection in Make. $0 start fee, no login or cookies for the sites, and a spend cap on every Apify call.
 
-Want the shortest path from the Actor you use today? The [drop-in starters](../drop-in/README.md) have one small blueprint for each of nine jobs, 4x to 34x cheaper than the most used Actor.
+Want the shortest path from the Actor you use today? The [drop-in starters](../drop-in/README.md) have one small blueprint for each of nine jobs, 5x to 34x cheaper than the most used Actor.
 
 ## Ten scenarios with a setup guide
 

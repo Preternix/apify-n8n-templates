@@ -174,7 +174,7 @@ class TextTests(unittest.TestCase):
             with self.subTest(market=m["slug"]):
                 note = next(n["parameters"]["content"] for n in load("n8n", m)["nodes"] if n["name"] == "Overview")
                 self.assertEqual("It reads the same input as" in note, m["sameInput"])
-                self.assertEqual("becomes `" in note, not m["sameInput"])
+                self.assertEqual(bool(re.search("becomes? `", note)), not m["sameInput"])
                 guide = (DROP / "README.md").read_text(encoding="utf-8")
                 row = next(line for line in guide.splitlines() if line.startswith(f"| {m['label']} | `{m['replaces']}`"))
                 amounts = [Decimal(x) for x in re.findall(r"\$(\d+\.\d+)", row)]

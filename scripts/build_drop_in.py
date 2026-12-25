@@ -285,7 +285,7 @@ def guide(markets, more):
         "| Job | You use today | Change to | Starter | Business | Cheaper | Files |", "|---|---|---|---:|---:|---:|---|"]
     lines += job_rows(markets) + [
         "", "### Five more jobs, new prices since December 24, 2026", "",
-        "Here the Actor on the left is one people switch from, not always the most used one. Two of these jobs need a field renamed, see below.", "",
+        "Here the Actor on the left is one people switch from, not always the most used one. Three of these jobs need a field renamed, see below.", "",
         "| Job | You use today | Change to | Starter | Business | Cheaper | Files |", "|---|---|---|---:|---:|---:|---|"] + job_rows(more) + [
         "", "Start fees and optional charges of the other Actors are left out, so their real bill can be higher. Some smaller Actors on Apify Store list lower prices for a single job.", "",
         "## n8n: import and run, no other account needed", "",

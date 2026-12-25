@@ -1,6 +1,6 @@
 # Social and Maps Data in Your AI Assistant: Apify MCP Quickstart
 
-Give Claude, Cursor or an OpenAI agent live public data from Google Maps, TikTok, Instagram, YouTube, LinkedIn jobs, Facebook, Meta ads, Reddit and Amazon. **One MCP address, ten Actors, 4x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies for the sites.**
+Give Claude, Cursor or an OpenAI agent live public data from Google Maps, TikTok, Instagram, YouTube, LinkedIn jobs, Facebook, Meta ads, Reddit and Amazon. **One MCP address, ten Actors, 5x to 34x cheaper than the most used Actor for the same job. $0 start fee. No login or cookies for the sites.**
 
 Prices below are list prices per 1,000 results as of December 24, 2026. Your Apify plan sets your tier. Check each Actor's Pricing tab for current rates. YouTube comments are 15x to 20x cheaper than `streamers/youtube-comments-scraper`; the [drop-in table](../drop-in/README.md#pick-your-job) lists the other nine side by side.
 

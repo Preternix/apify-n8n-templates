@@ -25,7 +25,7 @@ USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheap
 
 ### Five more jobs, new prices since December 24, 2026
 
-Here the Actor on the left is one people switch from, not always the most used one. Two of these jobs need a field renamed, see below.
+Here the Actor on the left is one people switch from, not always the most used one. Three of these jobs need a field renamed, see below.
 
 | Job | You use today | Change to | Starter | Business | Cheaper | Files |
 |---|---|---|---:|---:|---:|---|
@@ -273,7 +273,7 @@ https://mcp.apify.com/?tools=call-actor,deepmine/google-maps-scraper,deepmine/in
 
 - **Permanent Actor ID:** `EzsViACv5j7xdAKDv`
 - **Price per 1,000:** Free $0.40 to **$0.16**, Starter $0.36 to **$0.16**, Scale $0.32 to **$0.14**, Business $0.28 to **$0.12**.
-- **Your input stays:** `companyName`, `companyId`, `keywords`, `location`, `datePosted` and `limit` are read as they are.
+- **Rename:** `companyName` and `companyId` become `companies`, one list for names, IDs and page links. `keywords`, `location`, `datePosted` and `limit` keep their names.
 - **Included in the price:** Company website, size and headquarters, similar jobs, and a monitor that returns only new openings.
 - **Know before you switch:** It needs at least one company. To search by keyword and place, use `deepmine/linkedin-jobs-search`, which costs less.
 - **Ask your assistant:** "Get 50 open jobs at Stripe with title, location, salary and link. Cap the run at $0.10."

@@ -33,7 +33,7 @@
         "gzip": true,
         "useMtls": false,
         "contentType": "application/json",
-        "data": "{\n  \"companyName\": [\n    \"Stripe\"\n  ],\n  \"limit\": 50\n}",
+        "data": "{\n  \"companies\": [\n    \"Stripe\"\n  ],\n  \"limit\": 50\n}",
         "followAllRedirects": false
       },
       "metadata": {

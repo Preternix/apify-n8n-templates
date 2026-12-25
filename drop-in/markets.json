@@ -700,7 +700,7 @@
         ]
       },
       "input": {
-        "companyName": [
+        "companies": [
           "Stripe"
         ],
         "limit": 50
@@ -721,8 +721,8 @@
         "companyWebsite",
         "companySize"
       ],
-      "sameInput": true,
-      "kept": "`companyName`, `companyId`, `keywords`, `location`, `datePosted` and `limit` are read as they are.",
+      "sameInput": false,
+      "kept": "`companyName` and `companyId` become `companies`, one list for names, IDs and page links. `keywords`, `location`, `datePosted` and `limit` keep their names.",
       "included": "Company website, size and headquarters, similar jobs, and a monitor that returns only new openings.",
       "watch": "It needs at least one company. To search by keyword and place, use `deepmine/linkedin-jobs-search`, which costs less.",
       "ask": "Get 50 open jobs at Stripe with title, location, salary and link. Cap the run at $0.10.",
