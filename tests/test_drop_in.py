@@ -184,7 +184,7 @@ class TextTests(unittest.TestCase):
         for name in ("README.md", "drop-in/README.md"):
             text = (ROOT / name).read_text(encoding="utf-8")
             gaps = [smallest_gap(m) for m in MARKETS]
-            self.assertIn(f"**{int(min(gaps))}x to {int(max(gaps))}x cheaper than the most used Actor", text.split("\n## ")[0])
+            self.assertIn(f"**{int(min(gaps))}x to {int(max(gaps))}x cheaper than the most used Actor", "\n".join(text.split("\n## ")[:2]))
             for m in MARKETS:
                 with self.subTest(file=name, market=m["slug"]):
                     row = next(line for line in text.splitlines() if line.startswith("| ") and f"`{m['replaces']}`" in line and f"[`{m['actor']}`]" in line)

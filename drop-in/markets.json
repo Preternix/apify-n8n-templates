@@ -608,7 +608,7 @@
         "productUrl"
       ],
       "sameInput": false,
-      "kept": "`keyword` becomes `queries` (a list), `country_code` becomes `region` and `limit` becomes `maxResultsPerQuery`.",
+      "kept": "`keyword` becomes `queries` (a list), `country_code` becomes `region` (US, SG, PH, TH, VN and MY only) and `limit` becomes `maxResultsPerQuery`.",
       "included": "Filters for units sold, price, rating and reviews, and product page details.",
       "watch": "Keywords work in the US, Singapore, the Philippines, Thailand, Vietnam and Malaysia. Creator commission is not available.",
       "ask": "Find 50 phone cases on US TikTok Shop with at least 1,000 sold, sorted by units sold. Cap the run at $0.10.",

@@ -50,7 +50,7 @@ Edit the **Request content** of module 1:
 
 ## Cost and limits
 
-- **Apify:** $0.18 per 1,000 results on Free, $0.15 on Starter, $0.13 on Scale, $0.12 on Business, no start fee (list prices, December 22, 2026). The default run (2 keywords, 3 pages, about 60 results) costs about $0.011 on Free.
+- **Apify:** $0.18 per 1,000 results on Free, $0.15 on Starter, $0.13 on Scale, $0.12 on Business, no start fee (list prices, December 24, 2026). The default run (2 keywords, 3 pages, about 60 results) costs about $0.011 on Free.
 - **Spending cap:** the URL sets `maxTotalChargeUsd=0.25`, the most one run can cost. Raise it for bigger runs.
 - **Make operations:** about 2 per run plus 1 per matching row.
 

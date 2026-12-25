@@ -1,6 +1,6 @@
 {
   "about": "One entry per transcript job. Everything else in this folder is built from this file by scripts/build_transcripts.py. Prices: USD per 1,000 rows, per Apify plan.",
-  "pricesChecked": "December 22, 2026",
+  "pricesChecked": "December 24, 2026",
   "capUsd": 0.1,
   "jobs": [
     {

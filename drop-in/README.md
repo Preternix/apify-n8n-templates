@@ -241,7 +241,7 @@ https://mcp.apify.com/?tools=call-actor,deepmine/google-maps-scraper,deepmine/in
 
 - **Permanent Actor ID:** `Hr1hjEAGdYMr1RbUj`
 - **Price per 1,000:** Free $15.00 to **$0.39**, Starter $12.00 to **$0.39**, Scale $10.00 to **$0.33**, Business $9.00 to **$0.27**.
-- **Rename:** `keyword` becomes `queries` (a list), `country_code` becomes `region` and `limit` becomes `maxResultsPerQuery`.
+- **Rename:** `keyword` becomes `queries` (a list), `country_code` becomes `region` (US, SG, PH, TH, VN and MY only) and `limit` becomes `maxResultsPerQuery`.
 - **Included in the price:** Filters for units sold, price, rating and reviews, and product page details.
 - **Know before you switch:** Keywords work in the US, Singapore, the Philippines, Thailand, Vietnam and Malaysia. Creator commission is not available.
 - **Ask your assistant:** "Find 50 phone cases on US TikTok Shop with at least 1,000 sold, sorted by units sold. Cap the run at $0.10."

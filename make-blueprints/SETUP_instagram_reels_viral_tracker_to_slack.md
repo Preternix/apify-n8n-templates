@@ -49,7 +49,7 @@ Edit the **Request content** of module 1:
 
 ## Cost and limits
 
-- **Apify:** $0.65 per 1,000 reels on Free, $0.65 on Starter, $0.55 on Scale, $0.49 on Business, no start fee (list prices, December 22, 2026). The default run (up to 60 reels) costs at most $0.039 on Free.
+- **Apify:** $0.65 per 1,000 reels on Free, $0.65 on Starter, $0.55 on Scale, $0.49 on Business, no start fee (list prices, December 24, 2026). The default run (up to 60 reels) costs at most $0.039 on Free.
 - **Spending cap:** the URL sets `maxTotalChargeUsd=0.25`, the most one run can cost. Raise it for bigger runs.
 - **Make operations:** about 4 per run.
 

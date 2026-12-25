@@ -15,7 +15,7 @@
 | Citations | `url` opens the reel. There is no start time. | `url` opens the video at the second the passage starts. |
 | Files | [n8n](n8n/instagram-reels.json), [Make](make/instagram-reels.json), [MCP](mcp/instagram-reels.json) | [n8n](n8n/youtube.json), [Make](make/youtube.json), [MCP](mcp/youtube.json) |
 
-List prices on Apify Store, checked December 22, 2026.
+List prices on Apify Store, checked December 24, 2026.
 
 ## What a passage looks like
 
